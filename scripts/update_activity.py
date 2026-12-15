@@ -3,6 +3,10 @@
 
 Uses public GitHub GraphQL data and writes assets/activity.svg. The README then
 shows a stable local asset while GitHub Actions keeps it fresh.
+
+The layout mirrors the "activity" frame of the README graphics Figma file:
+three headline figures and a 26-week heatmap on the left, the repositories
+with the most commits on the right.
 """
 
 from __future__ import annotations
@@ -18,26 +22,40 @@ USERNAME = os.environ.get("PROFILE_USERNAME", "Micoh18")
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "assets" / "activity.svg"
 
+# Palette shared with the banner, divider and project covers.
+INK = "#0B1116"
+CREAM = "#F3EAD7"
+MUTED = "#8E9A96"
+GREEN = "#7DD3A8"
+AMBER = "#F4B860"
+VIOLET = "#C084FC"
+TRACK = "#17211D"
+# Sequential ramp for the heatmap: one hue, darker = fewer, lighter = more.
+HEAT = [TRACK, "#1E4D38", "#2C7A56", "#4FB083", "#A6EBC9"]
+
+SERIF = "ui-serif, Georgia, 'Times New Roman', serif"
+MONO = "ui-monospace, SFMono-Regular, Menlo, Consolas, monospace"
+
+WIDTH, HEIGHT = 1200, 432
+WEEKS_SHOWN = 26
+
 QUERY = """
 query($login:String!){
   user(login:$login){
     contributionsCollection {
       totalCommitContributions
-      totalPullRequestContributions
-      totalIssueContributions
-      totalRepositoryContributions
       contributionCalendar {
         totalContributions
-        weeks { contributionDays { date contributionCount color } }
+        weeks { contributionDays { date contributionCount weekday } }
       }
       commitContributionsByRepository(maxRepositories:20){
-        repository { name url isPrivate primaryLanguage { name color } }
+        repository { name isPrivate }
         contributions { totalCount }
       }
     }
     repositoriesContributedTo(first:1, contributionTypes:[COMMIT, PULL_REQUEST, REPOSITORY, ISSUE], includeUserRepositories:true){ totalCount }
     repositories(first:8, privacy:PUBLIC, orderBy:{field:PUSHED_AT,direction:DESC}){
-      nodes { name url pushedAt isFork primaryLanguage { name color } }
+      nodes { name pushedAt isFork }
     }
   }
 }
@@ -64,184 +82,178 @@ def gh_graphql() -> dict:
 
 def short_date(value: str) -> str:
     try:
-        return datetime.fromisoformat(value.replace("Z", "+00:00")).strftime("%d %b")
+        return datetime.fromisoformat(value.replace("Z", "+00:00")).strftime("%-d %b")
     except Exception:
         return value[:10]
 
 
-def heat_color(count: int) -> str:
+def text(x: float, y: float, content: str, *, family: str = MONO, size: int = 13, weight: int = 500,
+         fill: str = MUTED, anchor: str = "start", spacing: float = 0) -> str:
+    extra = f' letter-spacing="{spacing}"' if spacing else ""
+    return (f'<text x="{x}" y="{y}" font-family="{family}" font-size="{size}" font-weight="{weight}" '
+            f'fill="{fill}" text-anchor="{anchor}"{extra}>{escape(content)}</text>')
+
+
+def eyebrow(x: float, y: float, content: str, fill: str = GREEN, anchor: str = "start") -> str:
+    return text(x, y, content.upper(), size=13, weight=600, fill=fill, anchor=anchor, spacing=2.4)
+
+
+def heat_thresholds(counts: list[int]) -> list[int]:
+    """Quartile cut points over active days, so one huge day does not flatten the rest."""
+    active = sorted(c for c in counts if c > 0)
+    if not active:
+        return [1, 2, 3]
+    pick = lambda q: active[min(len(active) - 1, int(len(active) * q))]
+    return [pick(0.25), pick(0.5), pick(0.75)]
+
+
+def heat_level(count: int, cuts: list[int]) -> int:
     if count <= 0:
-        return "#17211B"
-    if count <= 2:
-        return "#1F6B45"
-    if count <= 6:
-        return "#2F9E63"
-    if count <= 14:
-        return "#7DD3A8"
-    return "#F4B860"
+        return 0
+    return 1 + sum(1 for cut in cuts if count > cut)
 
 
-def render_calendar(days: list[dict], x0: int = 96, y0: int = 248, scale: float = 3.55) -> str:
-    # Isometric commit calendar adapted from lowlighter/metrics' isocalendar plugin.
-    # Each day is a diamond top plus two shaded side faces; column height follows contribution count.
-    recent = days[-182:]
-    reference = max((int(day.get("contributionCount") or 0) for day in recent), default=1) or 1
-    size = 6
-    parts = [f'<g transform="translate({x0} {y0}) scale({scale})">']
-    for week_idx in range(0, len(recent), 7):
-        week = recent[week_idx:week_idx + 7]
-        i = week_idx // 7
-        parts.append(f'<g transform="translate({i * 1.7:.2f} {i:.2f})">')
-        for j, day in enumerate(week):
-            count = int(day.get("contributionCount") or 0)
-            ratio = count / reference if reference else 0
-            color = day.get("color") or heat_color(count)
-            y = j + (1 - ratio) * size
-            parts.append(f'''
-        <g transform="translate({j * -1.7:.2f} {y:.2f})">
-          <title>{escape(day.get("date", ""))}: {count}</title>
-          <path fill="{color}" d="M1.7,2 0,1 1.7,0 3.4,1 z" />
-          <path fill="{color}" filter="url(#isoBrightness1)" d="M0,1 1.7,2 1.7,{2 + ratio * size:.2f} 0,{1 + ratio * size:.2f} z" />
-          <path fill="{color}" filter="url(#isoBrightness2)" d="M1.7,2 3.4,1 3.4,{1 + ratio * size:.2f} 1.7,{2 + ratio * size:.2f} z" />
-        </g>''')
-        parts.append("</g>")
-    parts.append("</g>")
-    return "\n    ".join(parts)
+def render_heatmap(weeks: list[list[dict]], x0: int, y0: int) -> str:
+    cell, pitch = 15, 18
+    shown = weeks[-WEEKS_SHOWN:]
+    counts = [int(d["contributionCount"] or 0) for week in shown for d in week]
+    cuts = heat_thresholds(counts)
+    parts = []
+    # One label per month, at the first week that starts in it. A label is dropped
+    # when the next one would land less than three columns away.
+    starts: list[tuple[int, str]] = []
+    for col, week in enumerate(shown):
+        first = week[0]["date"]
+        if not starts or first[5:7] != starts[-1][1][5:7]:
+            starts.append((col, first))
+    for i, (col, first) in enumerate(starts):
+        next_col = starts[i + 1][0] if i + 1 < len(starts) else len(shown) + 1
+        if next_col - col >= 3:
+            parts.append(text(x0 + col * pitch, y0 - 10, datetime.fromisoformat(first).strftime("%b").lower(), size=12))
+    for col, week in enumerate(shown):
+        for day in week:
+            count = int(day["contributionCount"] or 0)
+            row = int(day["weekday"])
+            parts.append(
+                f'<rect x="{x0 + col * pitch}" y="{y0 + row * pitch}" width="{cell}" height="{cell}" rx="4" '
+                f'fill="{HEAT[heat_level(count, cuts)]}"><title>{escape(day["date"])}: {count}</title></rect>'
+            )
+    # Legend sits under the grid.
+    ly = y0 + 7 * pitch + 12
+    parts.append(text(x0, ly + 12, "less", size=12))
+    for i, color in enumerate(HEAT):
+        parts.append(f'<rect x="{x0 + 40 + i * pitch}" y="{ly}" width="{cell}" height="{cell}" rx="4" fill="{color}"/>')
+    parts.append(text(x0 + 40 + len(HEAT) * pitch + 6, ly + 12, "more", size=12))
+    return "\n  ".join(parts)
 
 
-def streak_stats(days: list[dict]) -> tuple[int, int, int, str]:
+def streak_stats(days: list[dict]) -> tuple[int, int, int]:
+    """Current streak, best streak and busiest day. Today may still be empty, so it never breaks a streak."""
+    counts = [int(day.get("contributionCount") or 0) for day in days]
+    best = run = 0
+    for count in counts:
+        run = run + 1 if count else 0
+        best = max(best, run)
+    trailing = counts[:-1] if counts and counts[-1] == 0 else counts
     current = 0
-    best = 0
-    highest = 0
-    total = 0
-    for day in days:
-        count = int(day.get("contributionCount") or 0)
-        total += count
-        highest = max(highest, count)
-        if count:
-            current += 1
-            best = max(best, current)
-        else:
-            current = 0
-    average = f"{(total / len(days)):.2f}".rstrip("0").rstrip(".") if days else "0"
-    return current, best, highest, average
+    for count in reversed(trailing):
+        if not count:
+            break
+        current += 1
+    return current, best, max(counts, default=0)
 
 
-def progress_bars(top_repos: list[dict], x: int = 574, y: int = 108) -> str:
+def render_bars(top_repos: list[dict], x: int, y: int, width: int) -> str:
     if not top_repos:
-        return '<text x="574" y="132" class="muted">Not enough public data yet.</text>'
+        return text(x, y + 20, "Not enough public data yet.", size=15)
     max_count = max(item["count"] for item in top_repos) or 1
     parts = []
     for i, item in enumerate(top_repos[:5]):
-        yy = y + i * 42
-        width = max(18, int(360 * item["count"] / max_count))
-        color = item.get("color") or "#7DD3A8"
-        name = escape(item["name"][:24])
-        count = item["count"]
-        parts.append(f'<text x="{x}" y="{yy}" class="repo">{name}</text>')
-        parts.append(f'<rect x="{x}" y="{yy + 10}" width="360" height="10" rx="5" fill="#1F2937"/>')
-        parts.append(f'<rect x="{x}" y="{yy + 10}" width="{width}" height="10" rx="5" fill="{color}"/>')
-        parts.append(f'<text x="{x + 386}" y="{yy + 18}" class="count">{count}</text>')
-    return "\n    ".join(parts)
+        yy = y + i * 46
+        bar = max(10, round(width * item["count"] / max_count))
+        parts.append(text(x, yy, item["name"][:30], size=15, weight=600, fill=CREAM))
+        parts.append(text(x + width, yy, str(item["count"]), size=15, weight=600, fill=AMBER, anchor="end"))
+        parts.append(f'<rect x="{x}" y="{yy + 11}" width="{width}" height="8" rx="4" fill="{TRACK}"/>')
+        parts.append(f'<rect x="{x}" y="{yy + 11}" width="{bar}" height="8" rx="4" fill="{GREEN}"/>')
+    return "\n  ".join(parts)
 
 
 def render_svg(user: dict) -> str:
     cc = user["contributionsCollection"]
-    calendar_days = [day for week in cc["contributionCalendar"]["weeks"] for day in week["contributionDays"]]
-    recent_30 = sum(int(d["contributionCount"] or 0) for d in calendar_days[-30:])
-    recent_7 = sum(int(d["contributionCount"] or 0) for d in calendar_days[-7:])
-    current_streak, best_streak, highest, average = streak_stats(calendar_days)
+    weeks = [week["contributionDays"] for week in cc["contributionCalendar"]["weeks"]]
+    days = [day for week in weeks for day in week]
+    recent_30 = sum(int(d["contributionCount"] or 0) for d in days[-30:])
+    recent_7 = sum(int(d["contributionCount"] or 0) for d in days[-7:])
+    current_streak, best_streak, busiest = streak_stats(days)
     contributed = int((user.get("repositoriesContributedTo") or {}).get("totalCount") or 0)
 
-    top_repos = []
-    for item in cc["commitContributionsByRepository"]:
-        repo = item["repository"]
-        if repo.get("isPrivate"):
-            continue
-        top_repos.append({
-            "name": repo["name"],
-            "url": repo["url"],
-            "count": int(item["contributions"]["totalCount"] or 0),
-            "color": (repo.get("primaryLanguage") or {}).get("color") or "#7DD3A8",
-        })
+    # The profile repository only receives the bot's refresh commits, so it is left out.
+    own = USERNAME.lower()
+    top_repos = [
+        {"name": item["repository"]["name"], "count": int(item["contributions"]["totalCount"] or 0)}
+        for item in cc["commitContributionsByRepository"]
+        if not item["repository"].get("isPrivate") and item["repository"]["name"].lower() != own
+    ]
     top_repos.sort(key=lambda r: r["count"], reverse=True)
 
-    recent_repos = [r for r in user["repositories"]["nodes"] if not r.get("isFork")]
-    if recent_repos:
-        direction = recent_repos[0]["name"]
-        direction_date = short_date(recent_repos[0]["pushedAt"])
+    pushed = [r for r in user["repositories"]["nodes"] if not r.get("isFork") and r["name"].lower() != own]
+    if pushed:
+        latest = f'latest · {pushed[0]["name"][:16]} · {short_date(pushed[0]["pushedAt"])}'
     else:
-        direction = top_repos[0]["name"] if top_repos else "open workshop"
-        direction_date = date.today().strftime("%d %b")
+        latest = f'updated · {date.today().strftime("%-d %b")}'
 
-    direction_short = direction[:18]
+    left, right, right_w = 56, 632, 512
+    figures = [
+        (left, f'{cc["contributionCalendar"]["totalContributions"]:,}', "contributions · 12 mo"),
+        (left + 184, f'{cc["totalCommitContributions"]:,}', "commits · 12 mo"),
+        (left + 368, f"{recent_30:,}", "last 30 days"),
+    ]
+    figure_svg = "\n  ".join(
+        text(x, 134, value, family=SERIF, size=54, weight=600, fill=CREAM) + text(x, 162, label)
+        for x, value, label in figures
+    )
+    minis = [
+        (right, f"{current_streak}d", "streak now"),
+        (right + 128, f"{best_streak}d", "best streak"),
+        (right + 256, str(busiest), "busiest day"),
+        (right + 384, str(contributed), "repos touched"),
+    ]
+    mini_svg = "\n  ".join(
+        text(x, 378, value, family=SERIF, size=30, weight=600, fill=CREAM) + text(x, 402, label, size=12)
+        for x, value, label in minis
+    )
 
-    isometric = render_calendar(calendar_days)
-    bars = progress_bars(top_repos)
-
-    return f'''<svg width="1200" height="430" viewBox="0 0 1200 430" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title desc">
+    return f'''<svg width="{WIDTH}" height="{HEIGHT}" viewBox="0 0 {WIDTH} {HEIGHT}" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title desc">
   <title id="title">Live activity for {escape(USERNAME)}</title>
-  <desc id="desc">Public contribution metrics, commits, isometric calendar, and active repositories.</desc>
+  <desc id="desc">Contributions and commits over the last twelve months, a 26-week contribution heatmap, and the public repositories with the most commits.</desc>
   <defs>
-    <linearGradient id="bg" x1="0" y1="0" x2="1200" y2="430" gradientUnits="userSpaceOnUse">
-      <stop stop-color="#0B1116"/>
-      <stop offset="0.55" stop-color="#101C24"/>
-      <stop offset="1" stop-color="#1A1333"/>
+    <linearGradient id="edge" x1="0" y1="0" x2="{WIDTH}" y2="{HEIGHT}" gradientUnits="userSpaceOnUse">
+      <stop stop-color="{GREEN}"/><stop offset="0.5" stop-color="{AMBER}"/><stop offset="1" stop-color="{VIOLET}"/>
     </linearGradient>
-    <linearGradient id="edge" x1="0" y1="0" x2="1200" y2="430" gradientUnits="userSpaceOnUse">
-      <stop stop-color="#7DD3A8"/><stop offset="0.5" stop-color="#F4B860"/><stop offset="1" stop-color="#C084FC"/>
-    </linearGradient>
-    <filter id="isoBrightness1">
-      <feComponentTransfer>
-        <feFuncR type="linear" slope="0.6"/><feFuncG type="linear" slope="0.6"/><feFuncB type="linear" slope="0.6"/>
-      </feComponentTransfer>
-    </filter>
-    <filter id="isoBrightness2">
-      <feComponentTransfer>
-        <feFuncR type="linear" slope="0.2"/><feFuncG type="linear" slope="0.2"/><feFuncB type="linear" slope="0.2"/>
-      </feComponentTransfer>
-    </filter>
-    <style>
-      .eyebrow{{font:700 14px ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;letter-spacing:2.4px;fill:#9CA3AF;text-transform:uppercase}}
-      .title{{font:800 34px ui-serif,Georgia,'Times New Roman',serif;fill:#F8FAFC}}
-      .value{{font:800 44px ui-serif,Georgia,'Times New Roman',serif;fill:#F8FAFC}}
-      .label{{font:600 15px ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;fill:#A7F3D0}}
-      .muted{{font:500 16px ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;fill:#9CA3AF}}
-      .repo{{font:650 16px ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;fill:#E5E7EB}}
-      .count{{font:650 15px ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;fill:#F4B860}}
-      .copy{{font:400 19px ui-serif,Georgia,'Times New Roman',serif;fill:#D1D5DB}}
-    </style>
+    <radialGradient id="glow" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(1080 60) scale(520)">
+      <stop stop-color="{VIOLET}" stop-opacity="0.14"/><stop offset="1" stop-color="{INK}" stop-opacity="0"/>
+    </radialGradient>
   </defs>
 
-  <rect width="1200" height="430" rx="30" fill="url(#bg)"/>
-  <rect x="1" y="1" width="1198" height="428" rx="29" stroke="url(#edge)" stroke-opacity="0.42"/>
+  <rect width="{WIDTH}" height="{HEIGHT}" rx="28" fill="{INK}"/>
+  <rect width="{WIDTH}" height="{HEIGHT}" rx="28" fill="url(#glow)"/>
+  <rect x="0.75" y="0.75" width="{WIDTH - 1.5}" height="{HEIGHT - 1.5}" rx="27.25" stroke="url(#edge)" stroke-opacity="0.4" stroke-width="1.5"/>
 
-  <text x="50" y="58" class="eyebrow">live activity</text>
-  <text x="50" y="98" class="title">stats</text>
+  {eyebrow(left, 62, "live activity")}
+  {figure_svg}
 
-  <rect x="50" y="126" width="140" height="96" rx="22" fill="#111827" fill-opacity="0.82" stroke="#7DD3A8" stroke-opacity="0.22"/>
-  <text x="76" y="162" class="value">{cc['contributionCalendar']['totalContributions']}</text>
-  <text x="76" y="196" class="label">contribs/year</text>
+  {eyebrow(left, 214, f"last {WEEKS_SHOWN} weeks", fill=MUTED)}
+  {text(left + 468, 214, f"7 days · {recent_7}", fill=AMBER, weight=600, anchor="end")}
+  {render_heatmap(weeks, left, 246)}
 
-  <rect x="214" y="126" width="140" height="96" rx="22" fill="#111827" fill-opacity="0.82" stroke="#F4B860" stroke-opacity="0.22"/>
-  <text x="240" y="162" class="value">{cc['totalCommitContributions']}</text>
-  <text x="240" y="196" class="label">commits/year</text>
+  <path d="M594 48V384" stroke="{CREAM}" stroke-opacity="0.1"/>
 
-  <rect x="378" y="126" width="140" height="96" rx="22" fill="#111827" fill-opacity="0.82" stroke="#C084FC" stroke-opacity="0.22"/>
-  <text x="404" y="162" class="value">{recent_30}</text>
-  <text x="404" y="196" class="label">30 days</text>
+  {eyebrow(right, 62, "most commits · 12 mo")}
+  {text(right + right_w, 62, latest, anchor="end")}
+  {render_bars(top_repos, right, 108, right_w)}
 
-  <text x="50" y="254" class="eyebrow">3d calendar</text>
-  {isometric}
-  <text x="50" y="404" class="muted">last 182 days · last 7 days: {recent_7}</text>
-
-  <text x="574" y="58" class="eyebrow">most commits this year</text>
-  {bars}
-
-  <rect x="574" y="318" width="552" height="46" rx="23" fill="#0B1116" fill-opacity="0.7" stroke="#F7E6B1" stroke-opacity="0.16"/>
-  <text x="604" y="348" class="copy">last push: {escape(direction_short)} · {escape(direction_date)}</text>
-  <text x="574" y="394" class="muted">streak: {current_streak}d · best: {best_streak}d · daily max: {highest} · avg: ~{average}</text>
-  <text x="574" y="418" class="muted">contributed to {contributed} public/visible repositories</text>
+  <path d="M{right} 334H{right + right_w}" stroke="{CREAM}" stroke-opacity="0.1"/>
+  {mini_svg}
 </svg>
 '''
 

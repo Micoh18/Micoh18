@@ -1,1410 +1,246 @@
-<svg width="1200" height="430" viewBox="0 0 1200 430" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title desc">
+<svg width="1200" height="432" viewBox="0 0 1200 432" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title desc">
   <title id="title">Live activity for Micoh18</title>
-  <desc id="desc">Public contribution metrics, commits, isometric calendar, and active repositories.</desc>
+  <desc id="desc">Contributions and commits over the last twelve months, a 26-week contribution heatmap, and the public repositories with the most commits.</desc>
   <defs>
-    <linearGradient id="bg" x1="0" y1="0" x2="1200" y2="430" gradientUnits="userSpaceOnUse">
-      <stop stop-color="#0B1116"/>
-      <stop offset="0.55" stop-color="#101C24"/>
-      <stop offset="1" stop-color="#1A1333"/>
-    </linearGradient>
-    <linearGradient id="edge" x1="0" y1="0" x2="1200" y2="430" gradientUnits="userSpaceOnUse">
+    <linearGradient id="edge" x1="0" y1="0" x2="1200" y2="432" gradientUnits="userSpaceOnUse">
       <stop stop-color="#7DD3A8"/><stop offset="0.5" stop-color="#F4B860"/><stop offset="1" stop-color="#C084FC"/>
     </linearGradient>
-    <filter id="isoBrightness1">
-      <feComponentTransfer>
-        <feFuncR type="linear" slope="0.6"/><feFuncG type="linear" slope="0.6"/><feFuncB type="linear" slope="0.6"/>
-      </feComponentTransfer>
-    </filter>
-    <filter id="isoBrightness2">
-      <feComponentTransfer>
-        <feFuncR type="linear" slope="0.2"/><feFuncG type="linear" slope="0.2"/><feFuncB type="linear" slope="0.2"/>
-      </feComponentTransfer>
-    </filter>
-    <style>
-      .eyebrow{font:700 14px ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;letter-spacing:2.4px;fill:#9CA3AF;text-transform:uppercase}
-      .title{font:800 34px ui-serif,Georgia,'Times New Roman',serif;fill:#F8FAFC}
-      .value{font:800 44px ui-serif,Georgia,'Times New Roman',serif;fill:#F8FAFC}
-      .label{font:600 15px ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;fill:#A7F3D0}
-      .muted{font:500 16px ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;fill:#9CA3AF}
-      .repo{font:650 16px ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;fill:#E5E7EB}
-      .count{font:650 15px ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;fill:#F4B860}
-      .copy{font:400 19px ui-serif,Georgia,'Times New Roman',serif;fill:#D1D5DB}
-    </style>
+    <radialGradient id="glow" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(1080 60) scale(520)">
+      <stop stop-color="#C084FC" stop-opacity="0.14"/><stop offset="1" stop-color="#0B1116" stop-opacity="0"/>
+    </radialGradient>
   </defs>
 
-  <rect width="1200" height="430" rx="30" fill="url(#bg)"/>
-  <rect x="1" y="1" width="1198" height="428" rx="29" stroke="url(#edge)" stroke-opacity="0.42"/>
+  <rect width="1200" height="432" rx="28" fill="#0B1116"/>
+  <rect width="1200" height="432" rx="28" fill="url(#glow)"/>
+  <rect x="0.75" y="0.75" width="1198.5" height="430.5" rx="27.25" stroke="url(#edge)" stroke-opacity="0.4" stroke-width="1.5"/>
 
-  <text x="50" y="58" class="eyebrow">live activity</text>
-  <text x="50" y="98" class="title">stats</text>
+  <text x="56" y="62" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13" font-weight="600" fill="#7DD3A8" text-anchor="start" letter-spacing="2.4">LIVE ACTIVITY</text>
+  <text x="56" y="134" font-family="ui-serif, Georgia, 'Times New Roman', serif" font-size="54" font-weight="600" fill="#F3EAD7" text-anchor="start">1,274</text><text x="56" y="162" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13" font-weight="500" fill="#8E9A96" text-anchor="start">contributions · 12 mo</text>
+  <text x="240" y="134" font-family="ui-serif, Georgia, 'Times New Roman', serif" font-size="54" font-weight="600" fill="#F3EAD7" text-anchor="start">757</text><text x="240" y="162" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13" font-weight="500" fill="#8E9A96" text-anchor="start">commits · 12 mo</text>
+  <text x="424" y="134" font-family="ui-serif, Georgia, 'Times New Roman', serif" font-size="54" font-weight="600" fill="#F3EAD7" text-anchor="start">180</text><text x="424" y="162" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13" font-weight="500" fill="#8E9A96" text-anchor="start">last 30 days</text>
 
-  <rect x="50" y="126" width="140" height="96" rx="22" fill="#111827" fill-opacity="0.82" stroke="#7DD3A8" stroke-opacity="0.22"/>
-  <text x="76" y="162" class="value">1270</text>
-  <text x="76" y="196" class="label">contribs/year</text>
+  <text x="56" y="214" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13" font-weight="600" fill="#8E9A96" text-anchor="start" letter-spacing="2.4">LAST 26 WEEKS</text>
+  <text x="524" y="214" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13" font-weight="600" fill="#F4B860" text-anchor="end">7 days · 36</text>
+  <text x="92" y="236" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" font-weight="500" fill="#8E9A96" text-anchor="start">jul</text>
+  <text x="164" y="236" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" font-weight="500" fill="#8E9A96" text-anchor="start">aug</text>
+  <text x="254" y="236" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" font-weight="500" fill="#8E9A96" text-anchor="start">sep</text>
+  <text x="326" y="236" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" font-weight="500" fill="#8E9A96" text-anchor="start">oct</text>
+  <text x="398" y="236" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" font-weight="500" fill="#8E9A96" text-anchor="start">nov</text>
+  <text x="488" y="236" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" font-weight="500" fill="#8E9A96" text-anchor="start">dec</text>
+  <rect x="56" y="246" width="15" height="15" rx="4" fill="#2C7A56"><title>2026-06-21: 4</title></rect>
+  <rect x="56" y="264" width="15" height="15" rx="4" fill="#2C7A56"><title>2026-06-22: 7</title></rect>
+  <rect x="56" y="282" width="15" height="15" rx="4" fill="#17211D"><title>2026-06-23: 0</title></rect>
+  <rect x="56" y="300" width="15" height="15" rx="4" fill="#17211D"><title>2026-06-24: 0</title></rect>
+  <rect x="56" y="318" width="15" height="15" rx="4" fill="#A6EBC9"><title>2026-06-25: 16</title></rect>
+  <rect x="56" y="336" width="15" height="15" rx="4" fill="#4FB083"><title>2026-06-26: 11</title></rect>
+  <rect x="56" y="354" width="15" height="15" rx="4" fill="#17211D"><title>2026-06-27: 0</title></rect>
+  <rect x="74" y="246" width="15" height="15" rx="4" fill="#2C7A56"><title>2026-06-28: 6</title></rect>
+  <rect x="74" y="264" width="15" height="15" rx="4" fill="#17211D"><title>2026-06-29: 0</title></rect>
+  <rect x="74" y="282" width="15" height="15" rx="4" fill="#A6EBC9"><title>2026-06-30: 17</title></rect>
+  <rect x="74" y="300" width="15" height="15" rx="4" fill="#17211D"><title>2026-07-01: 0</title></rect>
+  <rect x="74" y="318" width="15" height="15" rx="4" fill="#17211D"><title>2026-07-02: 0</title></rect>
+  <rect x="74" y="336" width="15" height="15" rx="4" fill="#1E4D38"><title>2026-07-03: 1</title></rect>
+  <rect x="74" y="354" width="15" height="15" rx="4" fill="#17211D"><title>2026-07-04: 0</title></rect>
+  <rect x="92" y="246" width="15" height="15" rx="4" fill="#17211D"><title>2026-07-05: 0</title></rect>
+  <rect x="92" y="264" width="15" height="15" rx="4" fill="#4FB083"><title>2026-07-06: 8</title></rect>
+  <rect x="92" y="282" width="15" height="15" rx="4" fill="#A6EBC9"><title>2026-07-07: 13</title></rect>
+  <rect x="92" y="300" width="15" height="15" rx="4" fill="#1E4D38"><title>2026-07-08: 2</title></rect>
+  <rect x="92" y="318" width="15" height="15" rx="4" fill="#17211D"><title>2026-07-09: 0</title></rect>
+  <rect x="92" y="336" width="15" height="15" rx="4" fill="#1E4D38"><title>2026-07-10: 1</title></rect>
+  <rect x="92" y="354" width="15" height="15" rx="4" fill="#17211D"><title>2026-07-11: 0</title></rect>
+  <rect x="110" y="246" width="15" height="15" rx="4" fill="#17211D"><title>2026-07-12: 0</title></rect>
+  <rect x="110" y="264" width="15" height="15" rx="4" fill="#17211D"><title>2026-07-13: 0</title></rect>
+  <rect x="110" y="282" width="15" height="15" rx="4" fill="#17211D"><title>2026-07-14: 0</title></rect>
+  <rect x="110" y="300" width="15" height="15" rx="4" fill="#2C7A56"><title>2026-07-15: 4</title></rect>
+  <rect x="110" y="318" width="15" height="15" rx="4" fill="#17211D"><title>2026-07-16: 0</title></rect>
+  <rect x="110" y="336" width="15" height="15" rx="4" fill="#17211D"><title>2026-07-17: 0</title></rect>
+  <rect x="110" y="354" width="15" height="15" rx="4" fill="#17211D"><title>2026-07-18: 0</title></rect>
+  <rect x="128" y="246" width="15" height="15" rx="4" fill="#17211D"><title>2026-07-19: 0</title></rect>
+  <rect x="128" y="264" width="15" height="15" rx="4" fill="#17211D"><title>2026-07-20: 0</title></rect>
+  <rect x="128" y="282" width="15" height="15" rx="4" fill="#4FB083"><title>2026-07-21: 12</title></rect>
+  <rect x="128" y="300" width="15" height="15" rx="4" fill="#1E4D38"><title>2026-07-22: 1</title></rect>
+  <rect x="128" y="318" width="15" height="15" rx="4" fill="#4FB083"><title>2026-07-23: 10</title></rect>
+  <rect x="128" y="336" width="15" height="15" rx="4" fill="#1E4D38"><title>2026-07-24: 1</title></rect>
+  <rect x="128" y="354" width="15" height="15" rx="4" fill="#17211D"><title>2026-07-25: 0</title></rect>
+  <rect x="146" y="246" width="15" height="15" rx="4" fill="#1E4D38"><title>2026-07-26: 1</title></rect>
+  <rect x="146" y="264" width="15" height="15" rx="4" fill="#17211D"><title>2026-07-27: 0</title></rect>
+  <rect x="146" y="282" width="15" height="15" rx="4" fill="#4FB083"><title>2026-07-28: 10</title></rect>
+  <rect x="146" y="300" width="15" height="15" rx="4" fill="#17211D"><title>2026-07-29: 0</title></rect>
+  <rect x="146" y="318" width="15" height="15" rx="4" fill="#17211D"><title>2026-07-30: 0</title></rect>
+  <rect x="146" y="336" width="15" height="15" rx="4" fill="#17211D"><title>2026-07-31: 0</title></rect>
+  <rect x="146" y="354" width="15" height="15" rx="4" fill="#17211D"><title>2026-08-01: 0</title></rect>
+  <rect x="164" y="246" width="15" height="15" rx="4" fill="#17211D"><title>2026-08-02: 0</title></rect>
+  <rect x="164" y="264" width="15" height="15" rx="4" fill="#17211D"><title>2026-08-03: 0</title></rect>
+  <rect x="164" y="282" width="15" height="15" rx="4" fill="#17211D"><title>2026-08-04: 0</title></rect>
+  <rect x="164" y="300" width="15" height="15" rx="4" fill="#2C7A56"><title>2026-08-05: 5</title></rect>
+  <rect x="164" y="318" width="15" height="15" rx="4" fill="#1E4D38"><title>2026-08-06: 1</title></rect>
+  <rect x="164" y="336" width="15" height="15" rx="4" fill="#17211D"><title>2026-08-07: 0</title></rect>
+  <rect x="164" y="354" width="15" height="15" rx="4" fill="#17211D"><title>2026-08-08: 0</title></rect>
+  <rect x="182" y="246" width="15" height="15" rx="4" fill="#17211D"><title>2026-08-09: 0</title></rect>
+  <rect x="182" y="264" width="15" height="15" rx="4" fill="#17211D"><title>2026-08-10: 0</title></rect>
+  <rect x="182" y="282" width="15" height="15" rx="4" fill="#17211D"><title>2026-08-11: 0</title></rect>
+  <rect x="182" y="300" width="15" height="15" rx="4" fill="#17211D"><title>2026-08-12: 0</title></rect>
+  <rect x="182" y="318" width="15" height="15" rx="4" fill="#2C7A56"><title>2026-08-13: 7</title></rect>
+  <rect x="182" y="336" width="15" height="15" rx="4" fill="#17211D"><title>2026-08-14: 0</title></rect>
+  <rect x="182" y="354" width="15" height="15" rx="4" fill="#17211D"><title>2026-08-15: 0</title></rect>
+  <rect x="200" y="246" width="15" height="15" rx="4" fill="#2C7A56"><title>2026-08-16: 4</title></rect>
+  <rect x="200" y="264" width="15" height="15" rx="4" fill="#2C7A56"><title>2026-08-17: 4</title></rect>
+  <rect x="200" y="282" width="15" height="15" rx="4" fill="#2C7A56"><title>2026-08-18: 5</title></rect>
+  <rect x="200" y="300" width="15" height="15" rx="4" fill="#1E4D38"><title>2026-08-19: 1</title></rect>
+  <rect x="200" y="318" width="15" height="15" rx="4" fill="#17211D"><title>2026-08-20: 0</title></rect>
+  <rect x="200" y="336" width="15" height="15" rx="4" fill="#1E4D38"><title>2026-08-21: 3</title></rect>
+  <rect x="200" y="354" width="15" height="15" rx="4" fill="#17211D"><title>2026-08-22: 0</title></rect>
+  <rect x="218" y="246" width="15" height="15" rx="4" fill="#17211D"><title>2026-08-23: 0</title></rect>
+  <rect x="218" y="264" width="15" height="15" rx="4" fill="#17211D"><title>2026-08-24: 0</title></rect>
+  <rect x="218" y="282" width="15" height="15" rx="4" fill="#2C7A56"><title>2026-08-25: 4</title></rect>
+  <rect x="218" y="300" width="15" height="15" rx="4" fill="#17211D"><title>2026-08-26: 0</title></rect>
+  <rect x="218" y="318" width="15" height="15" rx="4" fill="#17211D"><title>2026-08-27: 0</title></rect>
+  <rect x="218" y="336" width="15" height="15" rx="4" fill="#17211D"><title>2026-08-28: 0</title></rect>
+  <rect x="218" y="354" width="15" height="15" rx="4" fill="#17211D"><title>2026-08-29: 0</title></rect>
+  <rect x="236" y="246" width="15" height="15" rx="4" fill="#17211D"><title>2026-08-30: 0</title></rect>
+  <rect x="236" y="264" width="15" height="15" rx="4" fill="#17211D"><title>2026-08-31: 0</title></rect>
+  <rect x="236" y="282" width="15" height="15" rx="4" fill="#1E4D38"><title>2026-09-01: 1</title></rect>
+  <rect x="236" y="300" width="15" height="15" rx="4" fill="#17211D"><title>2026-09-02: 0</title></rect>
+  <rect x="236" y="318" width="15" height="15" rx="4" fill="#1E4D38"><title>2026-09-03: 1</title></rect>
+  <rect x="236" y="336" width="15" height="15" rx="4" fill="#17211D"><title>2026-09-04: 0</title></rect>
+  <rect x="236" y="354" width="15" height="15" rx="4" fill="#17211D"><title>2026-09-05: 0</title></rect>
+  <rect x="254" y="246" width="15" height="15" rx="4" fill="#17211D"><title>2026-09-06: 0</title></rect>
+  <rect x="254" y="264" width="15" height="15" rx="4" fill="#17211D"><title>2026-09-07: 0</title></rect>
+  <rect x="254" y="282" width="15" height="15" rx="4" fill="#17211D"><title>2026-09-08: 0</title></rect>
+  <rect x="254" y="300" width="15" height="15" rx="4" fill="#17211D"><title>2026-09-09: 0</title></rect>
+  <rect x="254" y="318" width="15" height="15" rx="4" fill="#17211D"><title>2026-09-10: 0</title></rect>
+  <rect x="254" y="336" width="15" height="15" rx="4" fill="#17211D"><title>2026-09-11: 0</title></rect>
+  <rect x="254" y="354" width="15" height="15" rx="4" fill="#17211D"><title>2026-09-12: 0</title></rect>
+  <rect x="272" y="246" width="15" height="15" rx="4" fill="#17211D"><title>2026-09-13: 0</title></rect>
+  <rect x="272" y="264" width="15" height="15" rx="4" fill="#17211D"><title>2026-09-14: 0</title></rect>
+  <rect x="272" y="282" width="15" height="15" rx="4" fill="#17211D"><title>2026-09-15: 0</title></rect>
+  <rect x="272" y="300" width="15" height="15" rx="4" fill="#17211D"><title>2026-09-16: 0</title></rect>
+  <rect x="272" y="318" width="15" height="15" rx="4" fill="#17211D"><title>2026-09-17: 0</title></rect>
+  <rect x="272" y="336" width="15" height="15" rx="4" fill="#17211D"><title>2026-09-18: 0</title></rect>
+  <rect x="272" y="354" width="15" height="15" rx="4" fill="#17211D"><title>2026-09-19: 0</title></rect>
+  <rect x="290" y="246" width="15" height="15" rx="4" fill="#17211D"><title>2026-09-20: 0</title></rect>
+  <rect x="290" y="264" width="15" height="15" rx="4" fill="#17211D"><title>2026-09-21: 0</title></rect>
+  <rect x="290" y="282" width="15" height="15" rx="4" fill="#17211D"><title>2026-09-22: 0</title></rect>
+  <rect x="290" y="300" width="15" height="15" rx="4" fill="#17211D"><title>2026-09-23: 0</title></rect>
+  <rect x="290" y="318" width="15" height="15" rx="4" fill="#17211D"><title>2026-09-24: 0</title></rect>
+  <rect x="290" y="336" width="15" height="15" rx="4" fill="#17211D"><title>2026-09-25: 0</title></rect>
+  <rect x="290" y="354" width="15" height="15" rx="4" fill="#17211D"><title>2026-09-26: 0</title></rect>
+  <rect x="308" y="246" width="15" height="15" rx="4" fill="#17211D"><title>2026-09-27: 0</title></rect>
+  <rect x="308" y="264" width="15" height="15" rx="4" fill="#17211D"><title>2026-09-28: 0</title></rect>
+  <rect x="308" y="282" width="15" height="15" rx="4" fill="#17211D"><title>2026-09-29: 0</title></rect>
+  <rect x="308" y="300" width="15" height="15" rx="4" fill="#1E4D38"><title>2026-09-30: 3</title></rect>
+  <rect x="308" y="318" width="15" height="15" rx="4" fill="#2C7A56"><title>2026-10-01: 6</title></rect>
+  <rect x="308" y="336" width="15" height="15" rx="4" fill="#17211D"><title>2026-10-02: 0</title></rect>
+  <rect x="308" y="354" width="15" height="15" rx="4" fill="#17211D"><title>2026-10-03: 0</title></rect>
+  <rect x="326" y="246" width="15" height="15" rx="4" fill="#2C7A56"><title>2026-10-04: 5</title></rect>
+  <rect x="326" y="264" width="15" height="15" rx="4" fill="#4FB083"><title>2026-10-05: 12</title></rect>
+  <rect x="326" y="282" width="15" height="15" rx="4" fill="#2C7A56"><title>2026-10-06: 6</title></rect>
+  <rect x="326" y="300" width="15" height="15" rx="4" fill="#4FB083"><title>2026-10-07: 10</title></rect>
+  <rect x="326" y="318" width="15" height="15" rx="4" fill="#1E4D38"><title>2026-10-08: 1</title></rect>
+  <rect x="326" y="336" width="15" height="15" rx="4" fill="#17211D"><title>2026-10-09: 0</title></rect>
+  <rect x="326" y="354" width="15" height="15" rx="4" fill="#A6EBC9"><title>2026-10-10: 26</title></rect>
+  <rect x="344" y="246" width="15" height="15" rx="4" fill="#17211D"><title>2026-10-11: 0</title></rect>
+  <rect x="344" y="264" width="15" height="15" rx="4" fill="#17211D"><title>2026-10-12: 0</title></rect>
+  <rect x="344" y="282" width="15" height="15" rx="4" fill="#1E4D38"><title>2026-10-13: 2</title></rect>
+  <rect x="344" y="300" width="15" height="15" rx="4" fill="#17211D"><title>2026-10-14: 0</title></rect>
+  <rect x="344" y="318" width="15" height="15" rx="4" fill="#A6EBC9"><title>2026-10-15: 16</title></rect>
+  <rect x="344" y="336" width="15" height="15" rx="4" fill="#17211D"><title>2026-10-16: 0</title></rect>
+  <rect x="344" y="354" width="15" height="15" rx="4" fill="#17211D"><title>2026-10-17: 0</title></rect>
+  <rect x="362" y="246" width="15" height="15" rx="4" fill="#A6EBC9"><title>2026-10-18: 77</title></rect>
+  <rect x="362" y="264" width="15" height="15" rx="4" fill="#A6EBC9"><title>2026-10-19: 54</title></rect>
+  <rect x="362" y="282" width="15" height="15" rx="4" fill="#4FB083"><title>2026-10-20: 11</title></rect>
+  <rect x="362" y="300" width="15" height="15" rx="4" fill="#17211D"><title>2026-10-21: 0</title></rect>
+  <rect x="362" y="318" width="15" height="15" rx="4" fill="#17211D"><title>2026-10-22: 0</title></rect>
+  <rect x="362" y="336" width="15" height="15" rx="4" fill="#2C7A56"><title>2026-10-23: 7</title></rect>
+  <rect x="362" y="354" width="15" height="15" rx="4" fill="#17211D"><title>2026-10-24: 0</title></rect>
+  <rect x="380" y="246" width="15" height="15" rx="4" fill="#A6EBC9"><title>2026-10-25: 28</title></rect>
+  <rect x="380" y="264" width="15" height="15" rx="4" fill="#A6EBC9"><title>2026-10-26: 25</title></rect>
+  <rect x="380" y="282" width="15" height="15" rx="4" fill="#2C7A56"><title>2026-10-27: 5</title></rect>
+  <rect x="380" y="300" width="15" height="15" rx="4" fill="#17211D"><title>2026-10-28: 0</title></rect>
+  <rect x="380" y="318" width="15" height="15" rx="4" fill="#2C7A56"><title>2026-10-29: 7</title></rect>
+  <rect x="380" y="336" width="15" height="15" rx="4" fill="#17211D"><title>2026-10-30: 0</title></rect>
+  <rect x="380" y="354" width="15" height="15" rx="4" fill="#17211D"><title>2026-10-31: 0</title></rect>
+  <rect x="398" y="246" width="15" height="15" rx="4" fill="#4FB083"><title>2026-11-01: 11</title></rect>
+  <rect x="398" y="264" width="15" height="15" rx="4" fill="#17211D"><title>2026-11-02: 0</title></rect>
+  <rect x="398" y="282" width="15" height="15" rx="4" fill="#1E4D38"><title>2026-11-03: 2</title></rect>
+  <rect x="398" y="300" width="15" height="15" rx="4" fill="#A6EBC9"><title>2026-11-04: 24</title></rect>
+  <rect x="398" y="318" width="15" height="15" rx="4" fill="#17211D"><title>2026-11-05: 0</title></rect>
+  <rect x="398" y="336" width="15" height="15" rx="4" fill="#2C7A56"><title>2026-11-06: 4</title></rect>
+  <rect x="398" y="354" width="15" height="15" rx="4" fill="#1E4D38"><title>2026-11-07: 1</title></rect>
+  <rect x="416" y="246" width="15" height="15" rx="4" fill="#A6EBC9"><title>2026-11-08: 13</title></rect>
+  <rect x="416" y="264" width="15" height="15" rx="4" fill="#17211D"><title>2026-11-09: 0</title></rect>
+  <rect x="416" y="282" width="15" height="15" rx="4" fill="#2C7A56"><title>2026-11-10: 7</title></rect>
+  <rect x="416" y="300" width="15" height="15" rx="4" fill="#17211D"><title>2026-11-11: 0</title></rect>
+  <rect x="416" y="318" width="15" height="15" rx="4" fill="#17211D"><title>2026-11-12: 0</title></rect>
+  <rect x="416" y="336" width="15" height="15" rx="4" fill="#1E4D38"><title>2026-11-13: 2</title></rect>
+  <rect x="416" y="354" width="15" height="15" rx="4" fill="#17211D"><title>2026-11-14: 0</title></rect>
+  <rect x="434" y="246" width="15" height="15" rx="4" fill="#17211D"><title>2026-11-15: 0</title></rect>
+  <rect x="434" y="264" width="15" height="15" rx="4" fill="#17211D"><title>2026-11-16: 0</title></rect>
+  <rect x="434" y="282" width="15" height="15" rx="4" fill="#17211D"><title>2026-11-17: 0</title></rect>
+  <rect x="434" y="300" width="15" height="15" rx="4" fill="#17211D"><title>2026-11-18: 0</title></rect>
+  <rect x="434" y="318" width="15" height="15" rx="4" fill="#17211D"><title>2026-11-19: 0</title></rect>
+  <rect x="434" y="336" width="15" height="15" rx="4" fill="#4FB083"><title>2026-11-20: 9</title></rect>
+  <rect x="434" y="354" width="15" height="15" rx="4" fill="#17211D"><title>2026-11-21: 0</title></rect>
+  <rect x="452" y="246" width="15" height="15" rx="4" fill="#2C7A56"><title>2026-11-22: 4</title></rect>
+  <rect x="452" y="264" width="15" height="15" rx="4" fill="#1E4D38"><title>2026-11-23: 1</title></rect>
+  <rect x="452" y="282" width="15" height="15" rx="4" fill="#A6EBC9"><title>2026-11-24: 13</title></rect>
+  <rect x="452" y="300" width="15" height="15" rx="4" fill="#4FB083"><title>2026-11-25: 11</title></rect>
+  <rect x="452" y="318" width="15" height="15" rx="4" fill="#2C7A56"><title>2026-11-26: 4</title></rect>
+  <rect x="452" y="336" width="15" height="15" rx="4" fill="#1E4D38"><title>2026-11-27: 3</title></rect>
+  <rect x="452" y="354" width="15" height="15" rx="4" fill="#4FB083"><title>2026-11-28: 8</title></rect>
+  <rect x="470" y="246" width="15" height="15" rx="4" fill="#A6EBC9"><title>2026-11-29: 13</title></rect>
+  <rect x="470" y="264" width="15" height="15" rx="4" fill="#A6EBC9"><title>2026-11-30: 23</title></rect>
+  <rect x="470" y="282" width="15" height="15" rx="4" fill="#2C7A56"><title>2026-12-01: 6</title></rect>
+  <rect x="470" y="300" width="15" height="15" rx="4" fill="#2C7A56"><title>2026-12-02: 7</title></rect>
+  <rect x="470" y="318" width="15" height="15" rx="4" fill="#4FB083"><title>2026-12-03: 8</title></rect>
+  <rect x="470" y="336" width="15" height="15" rx="4" fill="#17211D"><title>2026-12-04: 0</title></rect>
+  <rect x="470" y="354" width="15" height="15" rx="4" fill="#17211D"><title>2026-12-05: 0</title></rect>
+  <rect x="488" y="246" width="15" height="15" rx="4" fill="#17211D"><title>2026-12-06: 0</title></rect>
+  <rect x="488" y="264" width="15" height="15" rx="4" fill="#A6EBC9"><title>2026-12-07: 15</title></rect>
+  <rect x="488" y="282" width="15" height="15" rx="4" fill="#A6EBC9"><title>2026-12-08: 19</title></rect>
+  <rect x="488" y="300" width="15" height="15" rx="4" fill="#A6EBC9"><title>2026-12-09: 17</title></rect>
+  <rect x="488" y="318" width="15" height="15" rx="4" fill="#A6EBC9"><title>2026-12-10: 16</title></rect>
+  <rect x="488" y="336" width="15" height="15" rx="4" fill="#17211D"><title>2026-12-11: 0</title></rect>
+  <rect x="488" y="354" width="15" height="15" rx="4" fill="#17211D"><title>2026-12-12: 0</title></rect>
+  <rect x="506" y="246" width="15" height="15" rx="4" fill="#17211D"><title>2026-12-13: 0</title></rect>
+  <rect x="506" y="264" width="15" height="15" rx="4" fill="#17211D"><title>2026-12-14: 0</title></rect>
+  <rect x="506" y="282" width="15" height="15" rx="4" fill="#1E4D38"><title>2026-12-15: 3</title></rect>
+  <text x="56" y="396" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" font-weight="500" fill="#8E9A96" text-anchor="start">less</text>
+  <rect x="96" y="384" width="15" height="15" rx="4" fill="#17211D"/>
+  <rect x="114" y="384" width="15" height="15" rx="4" fill="#1E4D38"/>
+  <rect x="132" y="384" width="15" height="15" rx="4" fill="#2C7A56"/>
+  <rect x="150" y="384" width="15" height="15" rx="4" fill="#4FB083"/>
+  <rect x="168" y="384" width="15" height="15" rx="4" fill="#A6EBC9"/>
+  <text x="192" y="396" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" font-weight="500" fill="#8E9A96" text-anchor="start">more</text>
 
-  <rect x="214" y="126" width="140" height="96" rx="22" fill="#111827" fill-opacity="0.82" stroke="#F4B860" stroke-opacity="0.22"/>
-  <text x="240" y="162" class="value">755</text>
-  <text x="240" y="196" class="label">commits/year</text>
+  <path d="M594 48V384" stroke="#F3EAD7" stroke-opacity="0.1"/>
 
-  <rect x="378" y="126" width="140" height="96" rx="22" fill="#111827" fill-opacity="0.82" stroke="#C084FC" stroke-opacity="0.22"/>
-  <text x="404" y="162" class="value">177</text>
-  <text x="404" y="196" class="label">30 days</text>
+  <text x="632" y="62" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13" font-weight="600" fill="#7DD3A8" text-anchor="start" letter-spacing="2.4">MOST COMMITS · 12 MO</text>
+  <text x="1144" y="62" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13" font-weight="500" fill="#8E9A96" text-anchor="end">latest · Hisseki · 15 Dec</text>
+  <text x="632" y="108" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="15" font-weight="600" fill="#F3EAD7" text-anchor="start">setareh</text>
+  <text x="1144" y="108" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="15" font-weight="600" fill="#F4B860" text-anchor="end">173</text>
+  <rect x="632" y="119" width="512" height="8" rx="4" fill="#17211D"/>
+  <rect x="632" y="119" width="512" height="8" rx="4" fill="#7DD3A8"/>
+  <text x="632" y="154" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="15" font-weight="600" fill="#F3EAD7" text-anchor="start">Mr-Mainspring</text>
+  <text x="1144" y="154" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="15" font-weight="600" fill="#F4B860" text-anchor="end">129</text>
+  <rect x="632" y="165" width="512" height="8" rx="4" fill="#17211D"/>
+  <rect x="632" y="165" width="382" height="8" rx="4" fill="#7DD3A8"/>
+  <text x="632" y="200" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="15" font-weight="600" fill="#F3EAD7" text-anchor="start">EstherOS</text>
+  <text x="1144" y="200" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="15" font-weight="600" fill="#F4B860" text-anchor="end">123</text>
+  <rect x="632" y="211" width="512" height="8" rx="4" fill="#17211D"/>
+  <rect x="632" y="211" width="364" height="8" rx="4" fill="#7DD3A8"/>
+  <text x="632" y="246" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="15" font-weight="600" fill="#F3EAD7" text-anchor="start">x402Warden-Solana</text>
+  <text x="1144" y="246" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="15" font-weight="600" fill="#F4B860" text-anchor="end">87</text>
+  <rect x="632" y="257" width="512" height="8" rx="4" fill="#17211D"/>
+  <rect x="632" y="257" width="257" height="8" rx="4" fill="#7DD3A8"/>
+  <text x="632" y="292" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="15" font-weight="600" fill="#F3EAD7" text-anchor="start">quiet-till</text>
+  <text x="1144" y="292" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="15" font-weight="600" fill="#F4B860" text-anchor="end">87</text>
+  <rect x="632" y="303" width="512" height="8" rx="4" fill="#17211D"/>
+  <rect x="632" y="303" width="257" height="8" rx="4" fill="#7DD3A8"/>
 
-  <text x="50" y="254" class="eyebrow">3d calendar</text>
-  <g transform="translate(96 248) scale(3.55)">
-    <g transform="translate(0.00 0.00)">
-    
-        <g transform="translate(-0.00 5.84)">
-          <title>2026-06-17: 2</title>
-          <path fill="#9be9a8" d="M1.7,2 0,1 1.7,0 3.4,1 z" />
-          <path fill="#9be9a8" filter="url(#isoBrightness1)" d="M0,1 1.7,2 1.7,2.16 0,1.16 z" />
-          <path fill="#9be9a8" filter="url(#isoBrightness2)" d="M1.7,2 3.4,1 3.4,1.16 1.7,2.16 z" />
-        </g>
-    
-        <g transform="translate(-1.70 6.92)">
-          <title>2026-06-18: 1</title>
-          <path fill="#9be9a8" d="M1.7,2 0,1 1.7,0 3.4,1 z" />
-          <path fill="#9be9a8" filter="url(#isoBrightness1)" d="M0,1 1.7,2 1.7,2.08 0,1.08 z" />
-          <path fill="#9be9a8" filter="url(#isoBrightness2)" d="M1.7,2 3.4,1 3.4,1.08 1.7,2.08 z" />
-        </g>
-    
-        <g transform="translate(-3.40 8.00)">
-          <title>2026-06-19: 0</title>
-          <path fill="#ebedf0" d="M1.7,2 0,1 1.7,0 3.4,1 z" />
-          <path fill="#ebedf0" filter="url(#isoBrightness1)" d="M0,1 1.7,2 1.7,2.00 0,1.00 z" />
-          <path fill="#ebedf0" filter="url(#isoBrightness2)" d="M1.7,2 3.4,1 3.4,1.00 1.7,2.00 z" />
-        </g>
-    
-        <g transform="translate(-5.10 9.00)">
-          <title>2026-06-20: 0</title>
-          <path fill="#ebedf0" d="M1.7,2 0,1 1.7,0 3.4,1 z" />
-          <path fill="#ebedf0" filter="url(#isoBrightness1)" d="M0,1 1.7,2 1.7,2.00 0,1.00 z" />
-          <path fill="#ebedf0" filter="url(#isoBrightness2)" d="M1.7,2 3.4,1 3.4,1.00 1.7,2.00 z" />
-        </g>
-    
-        <g transform="translate(-6.80 9.69)">
-          <title>2026-06-21: 4</title>
-          <path fill="#9be9a8" d="M1.7,2 0,1 1.7,0 3.4,1 z" />
-          <path fill="#9be9a8" filter="url(#isoBrightness1)" d="M0,1 1.7,2 1.7,2.31 0,1.31 z" />
-          <path fill="#9be9a8" filter="url(#isoBrightness2)" d="M1.7,2 3.4,1 3.4,1.31 1.7,2.31 z" />
-        </g>
-    
-        <g transform="translate(-8.50 10.45)">
-          <title>2026-06-22: 7</title>
-          <path fill="#9be9a8" d="M1.7,2 0,1 1.7,0 3.4,1 z" />
-          <path fill="#9be9a8" filter="url(#isoBrightness1)" d="M0,1 1.7,2 1.7,2.55 0,1.55 z" />
-          <path fill="#9be9a8" filter="url(#isoBrightness2)" d="M1.7,2 3.4,1 3.4,1.55 1.7,2.55 z" />
-        </g>
-    
-        <g transform="translate(-10.20 12.00)">
-          <title>2026-06-23: 0</title>
-          <path fill="#ebedf0" d="M1.7,2 0,1 1.7,0 3.4,1 z" />
-          <path fill="#ebedf0" filter="url(#isoBrightness1)" d="M0,1 1.7,2 1.7,2.00 0,1.00 z" />
-          <path fill="#ebedf0" filter="url(#isoBrightness2)" d="M1.7,2 3.4,1 3.4,1.00 1.7,2.00 z" />
-        </g>
-    </g>
-    <g transform="translate(1.70 1.00)">
-    
-        <g transform="translate(-0.00 6.00)">
-          <title>2026-06-24: 0</title>
-          <path fill="#ebedf0" d="M1.7,2 0,1 1.7,0 3.4,1 z" />
-          <path fill="#ebedf0" filter="url(#isoBrightness1)" d="M0,1 1.7,2 1.7,2.00 0,1.00 z" />
-          <path fill="#ebedf0" filter="url(#isoBrightness2)" d="M1.7,2 3.4,1 3.4,1.00 1.7,2.00 z" />
-        </g>
-    
-        <g transform="translate(-1.70 5.75)">
-          <title>2026-06-25: 16</title>
-          <path fill="#9be9a8" d="M1.7,2 0,1 1.7,0 3.4,1 z" />
-          <path fill="#9be9a8" filter="url(#isoBrightness1)" d="M0,1 1.7,2 1.7,3.25 0,2.25 z" />
-          <path fill="#9be9a8" filter="url(#isoBrightness2)" d="M1.7,2 3.4,1 3.4,2.25 1.7,3.25 z" />
-        </g>
-    
-        <g transform="translate(-3.40 7.14)">
-          <title>2026-06-26: 11</title>
-          <path fill="#9be9a8" d="M1.7,2 0,1 1.7,0 3.4,1 z" />
-          <path fill="#9be9a8" filter="url(#isoBrightness1)" d="M0,1 1.7,2 1.7,2.86 0,1.86 z" />
-          <path fill="#9be9a8" filter="url(#isoBrightness2)" d="M1.7,2 3.4,1 3.4,1.86 1.7,2.86 z" />
-        </g>
-    
-        <g transform="translate(-5.10 9.00)">
-          <title>2026-06-27: 0</title>
-          <path fill="#ebedf0" d="M1.7,2 0,1 1.7,0 3.4,1 z" />
-          <path fill="#ebedf0" filter="url(#isoBrightness1)" d="M0,1 1.7,2 1.7,2.00 0,1.00 z" />
-          <path fill="#ebedf0" filter="url(#isoBrightness2)" d="M1.7,2 3.4,1 3.4,1.00 1.7,2.00 z" />
-        </g>
-    
-        <g transform="translate(-6.80 9.53)">
-          <title>2026-06-28: 6</title>
-          <path fill="#9be9a8" d="M1.7,2 0,1 1.7,0 3.4,1 z" />
-          <path fill="#9be9a8" filter="url(#isoBrightness1)" d="M0,1 1.7,2 1.7,2.47 0,1.47 z" />
-          <path fill="#9be9a8" filter="url(#isoBrightness2)" d="M1.7,2 3.4,1 3.4,1.47 1.7,2.47 z" />
-        </g>
-    
-        <g transform="translate(-8.50 11.00)">
-          <title>2026-06-29: 0</title>
-          <path fill="#ebedf0" d="M1.7,2 0,1 1.7,0 3.4,1 z" />
-          <path fill="#ebedf0" filter="url(#isoBrightness1)" d="M0,1 1.7,2 1.7,2.00 0,1.00 z" />
-          <path fill="#ebedf0" filter="url(#isoBrightness2)" d="M1.7,2 3.4,1 3.4,1.00 1.7,2.00 z" />
-        </g>
-    
-        <g transform="translate(-10.20 10.68)">
-          <title>2026-06-30: 17</title>
-          <path fill="#9be9a8" d="M1.7,2 0,1 1.7,0 3.4,1 z" />
-          <path fill="#9be9a8" filter="url(#isoBrightness1)" d="M0,1 1.7,2 1.7,3.32 0,2.32 z" />
-          <path fill="#9be9a8" filter="url(#isoBrightness2)" d="M1.7,2 3.4,1 3.4,2.32 1.7,3.32 z" />
-        </g>
-    </g>
-    <g transform="translate(3.40 2.00)">
-    
-        <g transform="translate(-0.00 6.00)">
-          <title>2026-07-01: 0</title>
-          <path fill="#ebedf0" d="M1.7,2 0,1 1.7,0 3.4,1 z" />
-          <path fill="#ebedf0" filter="url(#isoBrightness1)" d="M0,1 1.7,2 1.7,2.00 0,1.00 z" />
-          <path fill="#ebedf0" filter="url(#isoBrightness2)" d="M1.7,2 3.4,1 3.4,1.00 1.7,2.00 z" />
-        </g>
-    
-        <g transform="translate(-1.70 7.00)">
-          <title>2026-07-02: 0</title>
-          <path fill="#ebedf0" d="M1.7,2 0,1 1.7,0 3.4,1 z" />
-          <path fill="#ebedf0" filter="url(#isoBrightness1)" d="M0,1 1.7,2 1.7,2.00 0,1.00 z" />
-          <path fill="#ebedf0" filter="url(#isoBrightness2)" d="M1.7,2 3.4,1 3.4,1.00 1.7,2.00 z" />
-        </g>
-    
-        <g transform="translate(-3.40 7.92)">
-          <title>2026-07-03: 1</title>
-          <path fill="#9be9a8" d="M1.7,2 0,1 1.7,0 3.4,1 z" />
-          <path fill="#9be9a8" filter="url(#isoBrightness1)" d="M0,1 1.7,2 1.7,2.08 0,1.08 z" />
-          <path fill="#9be9a8" filter="url(#isoBrightness2)" d="M1.7,2 3.4,1 3.4,1.08 1.7,2.08 z" />
-        </g>
-    
-        <g transform="translate(-5.10 9.00)">
-          <title>2026-07-04: 0</title>
-          <path fill="#ebedf0" d="M1.7,2 0,1 1.7,0 3.4,1 z" />
-          <path fill="#ebedf0" filter="url(#isoBrightness1)" d="M0,1 1.7,2 1.7,2.00 0,1.00 z" />
-          <path fill="#ebedf0" filter="url(#isoBrightness2)" d="M1.7,2 3.4,1 3.4,1.00 1.7,2.00 z" />
-        </g>
-    
-        <g transform="translate(-6.80 10.00)">
-          <title>2026-07-05: 0</title>
-          <path fill="#ebedf0" d="M1.7,2 0,1 1.7,0 3.4,1 z" />
-          <path fill="#ebedf0" filter="url(#isoBrightness1)" d="M0,1 1.7,2 1.7,2.00 0,1.00 z" />
-          <path fill="#ebedf0" filter="url(#isoBrightness2)" d="M1.7,2 3.4,1 3.4,1.00 1.7,2.00 z" />
-        </g>
-    
-        <g transform="translate(-8.50 10.38)">
-          <title>2026-07-06: 8</title>
-          <path fill="#9be9a8" d="M1.7,2 0,1 1.7,0 3.4,1 z" />
-          <path fill="#9be9a8" filter="url(#isoBrightness1)" d="M0,1 1.7,2 1.7,2.62 0,1.62 z" />
-          <path fill="#9be9a8" filter="url(#isoBrightness2)" d="M1.7,2 3.4,1 3.4,1.62 1.7,2.62 z" />
-        </g>
-    
-        <g transform="translate(-10.20 10.99)">
-          <title>2026-07-07: 13</title>
-          <path fill="#9be9a8" d="M1.7,2 0,1 1.7,0 3.4,1 z" />
-          <path fill="#9be9a8" filter="url(#isoBrightness1)" d="M0,1 1.7,2 1.7,3.01 0,2.01 z" />
-          <path fill="#9be9a8" filter="url(#isoBrightness2)" d="M1.7,2 3.4,1 3.4,2.01 1.7,3.01 z" />
-        </g>
-    </g>
-    <g transform="translate(5.10 3.00)">
-    
-        <g transform="translate(-0.00 5.84)">
-          <title>2026-07-08: 2</title>
-          <path fill="#9be9a8" d="M1.7,2 0,1 1.7,0 3.4,1 z" />
-          <path fill="#9be9a8" filter="url(#isoBrightness1)" d="M0,1 1.7,2 1.7,2.16 0,1.16 z" />
-          <path fill="#9be9a8" filter="url(#isoBrightness2)" d="M1.7,2 3.4,1 3.4,1.16 1.7,2.16 z" />
-        </g>
-    
-        <g transform="translate(-1.70 7.00)">
-          <title>2026-07-09: 0</title>
-          <path fill="#ebedf0" d="M1.7,2 0,1 1.7,0 3.4,1 z" />
-          <path fill="#ebedf0" filter="url(#isoBrightness1)" d="M0,1 1.7,2 1.7,2.00 0,1.00 z" />
-          <path fill="#ebedf0" filter="url(#isoBrightness2)" d="M1.7,2 3.4,1 3.4,1.00 1.7,2.00 z" />
-        </g>
-    
-        <g transform="translate(-3.40 7.92)">
-          <title>2026-07-10: 1</title>
-          <path fill="#9be9a8" d="M1.7,2 0,1 1.7,0 3.4,1 z" />
-          <path fill="#9be9a8" filter="url(#isoBrightness1)" d="M0,1 1.7,2 1.7,2.08 0,1.08 z" />
-          <path fill="#9be9a8" filter="url(#isoBrightness2)" d="M1.7,2 3.4,1 3.4,1.08 1.7,2.08 z" />
-        </g>
-    
-        <g transform="translate(-5.10 9.00)">
-          <title>2026-07-11: 0</title>
-          <path fill="#ebedf0" d="M1.7,2 0,1 1.7,0 3.4,1 z" />
-          <path fill="#ebedf0" filter="url(#isoBrightness1)" d="M0,1 1.7,2 1.7,2.00 0,1.00 z" />
-          <path fill="#ebedf0" filter="url(#isoBrightness2)" d="M1.7,2 3.4,1 3.4,1.00 1.7,2.00 z" />
-        </g>
-    
-        <g transform="translate(-6.80 10.00)">
-          <title>2026-07-12: 0</title>
-          <path fill="#ebedf0" d="M1.7,2 0,1 1.7,0 3.4,1 z" />
-          <path fill="#ebedf0" filter="url(#isoBrightness1)" d="M0,1 1.7,2 1.7,2.00 0,1.00 z" />
-          <path fill="#ebedf0" filter="url(#isoBrightness2)" d="M1.7,2 3.4,1 3.4,1.00 1.7,2.00 z" />
-        </g>
-    
-        <g transform="translate(-8.50 11.00)">
-          <title>2026-07-13: 0</title>
-          <path fill="#ebedf0" d="M1.7,2 0,1 1.7,0 3.4,1 z" />
-          <path fill="#ebedf0" filter="url(#isoBrightness1)" d="M0,1 1.7,2 1.7,2.00 0,1.00 z" />
-          <path fill="#ebedf0" filter="url(#isoBrightness2)" d="M1.7,2 3.4,1 3.4,1.00 1.7,2.00 z" />
-        </g>
-    
-        <g transform="translate(-10.20 12.00)">
-          <title>2026-07-14: 0</title>
-          <path fill="#ebedf0" d="M1.7,2 0,1 1.7,0 3.4,1 z" />
-          <path fill="#ebedf0" filter="url(#isoBrightness1)" d="M0,1 1.7,2 1.7,2.00 0,1.00 z" />
-          <path fill="#ebedf0" filter="url(#isoBrightness2)" d="M1.7,2 3.4,1 3.4,1.00 1.7,2.00 z" />
-        </g>
-    </g>
-    <g transform="translate(6.80 4.00)">
-    
-        <g transform="translate(-0.00 5.69)">
-          <title>2026-07-15: 4</title>
-          <path fill="#9be9a8" d="M1.7,2 0,1 1.7,0 3.4,1 z" />
-          <path fill="#9be9a8" filter="url(#isoBrightness1)" d="M0,1 1.7,2 1.7,2.31 0,1.31 z" />
-          <path fill="#9be9a8" filter="url(#isoBrightness2)" d="M1.7,2 3.4,1 3.4,1.31 1.7,2.31 z" />
-        </g>
-    
-        <g transform="translate(-1.70 7.00)">
-          <title>2026-07-16: 0</title>
-          <path fill="#ebedf0" d="M1.7,2 0,1 1.7,0 3.4,1 z" />
-          <path fill="#ebedf0" filter="url(#isoBrightness1)" d="M0,1 1.7,2 1.7,2.00 0,1.00 z" />
-          <path fill="#ebedf0" filter="url(#isoBrightness2)" d="M1.7,2 3.4,1 3.4,1.00 1.7,2.00 z" />
-        </g>
-    
-        <g transform="translate(-3.40 8.00)">
-          <title>2026-07-17: 0</title>
-          <path fill="#ebedf0" d="M1.7,2 0,1 1.7,0 3.4,1 z" />
-          <path fill="#ebedf0" filter="url(#isoBrightness1)" d="M0,1 1.7,2 1.7,2.00 0,1.00 z" />
-          <path fill="#ebedf0" filter="url(#isoBrightness2)" d="M1.7,2 3.4,1 3.4,1.00 1.7,2.00 z" />
-        </g>
-    
-        <g transform="translate(-5.10 9.00)">
-          <title>2026-07-18: 0</title>
-          <path fill="#ebedf0" d="M1.7,2 0,1 1.7,0 3.4,1 z" />
-          <path fill="#ebedf0" filter="url(#isoBrightness1)" d="M0,1 1.7,2 1.7,2.00 0,1.00 z" />
-          <path fill="#ebedf0" filter="url(#isoBrightness2)" d="M1.7,2 3.4,1 3.4,1.00 1.7,2.00 z" />
-        </g>
-    
-        <g transform="translate(-6.80 10.00)">
-          <title>2026-07-19: 0</title>
-          <path fill="#ebedf0" d="M1.7,2 0,1 1.7,0 3.4,1 z" />
-          <path fill="#ebedf0" filter="url(#isoBrightness1)" d="M0,1 1.7,2 1.7,2.00 0,1.00 z" />
-          <path fill="#ebedf0" filter="url(#isoBrightness2)" d="M1.7,2 3.4,1 3.4,1.00 1.7,2.00 z" />
-        </g>
-    
-        <g transform="translate(-8.50 11.00)">
-          <title>2026-07-20: 0</title>
-          <path fill="#ebedf0" d="M1.7,2 0,1 1.7,0 3.4,1 z" />
-          <path fill="#ebedf0" filter="url(#isoBrightness1)" d="M0,1 1.7,2 1.7,2.00 0,1.00 z" />
-          <path fill="#ebedf0" filter="url(#isoBrightness2)" d="M1.7,2 3.4,1 3.4,1.00 1.7,2.00 z" />
-        </g>
-    
-        <g transform="translate(-10.20 11.06)">
-          <title>2026-07-21: 12</title>
-          <path fill="#9be9a8" d="M1.7,2 0,1 1.7,0 3.4,1 z" />
-          <path fill="#9be9a8" filter="url(#isoBrightness1)" d="M0,1 1.7,2 1.7,2.94 0,1.94 z" />
-          <path fill="#9be9a8" filter="url(#isoBrightness2)" d="M1.7,2 3.4,1 3.4,1.94 1.7,2.94 z" />
-        </g>
-    </g>
-    <g transform="translate(8.50 5.00)">
-    
-        <g transform="translate(-0.00 5.92)">
-          <title>2026-07-22: 1</title>
-          <path fill="#9be9a8" d="M1.7,2 0,1 1.7,0 3.4,1 z" />
-          <path fill="#9be9a8" filter="url(#isoBrightness1)" d="M0,1 1.7,2 1.7,2.08 0,1.08 z" />
-          <path fill="#9be9a8" filter="url(#isoBrightness2)" d="M1.7,2 3.4,1 3.4,1.08 1.7,2.08 z" />
-        </g>
-    
-        <g transform="translate(-1.70 6.22)">
-          <title>2026-07-23: 10</title>
-          <path fill="#9be9a8" d="M1.7,2 0,1 1.7,0 3.4,1 z" />
-          <path fill="#9be9a8" filter="url(#isoBrightness1)" d="M0,1 1.7,2 1.7,2.78 0,1.78 z" />
-          <path fill="#9be9a8" filter="url(#isoBrightness2)" d="M1.7,2 3.4,1 3.4,1.78 1.7,2.78 z" />
-        </g>
-    
-        <g transform="translate(-3.40 7.92)">
-          <title>2026-07-24: 1</title>
-          <path fill="#9be9a8" d="M1.7,2 0,1 1.7,0 3.4,1 z" />
-          <path fill="#9be9a8" filter="url(#isoBrightness1)" d="M0,1 1.7,2 1.7,2.08 0,1.08 z" />
-          <path fill="#9be9a8" filter="url(#isoBrightness2)" d="M1.7,2 3.4,1 3.4,1.08 1.7,2.08 z" />
-        </g>
-    
-        <g transform="translate(-5.10 9.00)">
-          <title>2026-07-25: 0</title>
-          <path fill="#ebedf0" d="M1.7,2 0,1 1.7,0 3.4,1 z" />
-          <path fill="#ebedf0" filter="url(#isoBrightness1)" d="M0,1 1.7,2 1.7,2.00 0,1.00 z" />
-          <path fill="#ebedf0" filter="url(#isoBrightness2)" d="M1.7,2 3.4,1 3.4,1.00 1.7,2.00 z" />
-        </g>
-    
-        <g transform="translate(-6.80 9.92)">
-          <title>2026-07-26: 1</title>
-          <path fill="#9be9a8" d="M1.7,2 0,1 1.7,0 3.4,1 z" />
-          <path fill="#9be9a8" filter="url(#isoBrightness1)" d="M0,1 1.7,2 1.7,2.08 0,1.08 z" />
-          <path fill="#9be9a8" filter="url(#isoBrightness2)" d="M1.7,2 3.4,1 3.4,1.08 1.7,2.08 z" />
-        </g>
-    
-        <g transform="translate(-8.50 11.00)">
-          <title>2026-07-27: 0</title>
-          <path fill="#ebedf0" d="M1.7,2 0,1 1.7,0 3.4,1 z" />
-          <path fill="#ebedf0" filter="url(#isoBrightness1)" d="M0,1 1.7,2 1.7,2.00 0,1.00 z" />
-          <path fill="#ebedf0" filter="url(#isoBrightness2)" d="M1.7,2 3.4,1 3.4,1.00 1.7,2.00 z" />
-        </g>
-    
-        <g transform="translate(-10.20 11.22)">
-          <title>2026-07-28: 10</title>
-          <path fill="#9be9a8" d="M1.7,2 0,1 1.7,0 3.4,1 z" />
-          <path fill="#9be9a8" filter="url(#isoBrightness1)" d="M0,1 1.7,2 1.7,2.78 0,1.78 z" />
-          <path fill="#9be9a8" filter="url(#isoBrightness2)" d="M1.7,2 3.4,1 3.4,1.78 1.7,2.78 z" />
-        </g>
-    </g>
-    <g transform="translate(10.20 6.00)">
-    
-        <g transform="translate(-0.00 6.00)">
-          <title>2026-07-29: 0</title>
-          <path fill="#ebedf0" d="M1.7,2 0,1 1.7,0 3.4,1 z" />
-          <path fill="#ebedf0" filter="url(#isoBrightness1)" d="M0,1 1.7,2 1.7,2.00 0,1.00 z" />
-          <path fill="#ebedf0" filter="url(#isoBrightness2)" d="M1.7,2 3.4,1 3.4,1.00 1.7,2.00 z" />
-        </g>
-    
-        <g transform="translate(-1.70 7.00)">
-          <title>2026-07-30: 0</title>
-          <path fill="#ebedf0" d="M1.7,2 0,1 1.7,0 3.4,1 z" />
-          <path fill="#ebedf0" filter="url(#isoBrightness1)" d="M0,1 1.7,2 1.7,2.00 0,1.00 z" />
-          <path fill="#ebedf0" filter="url(#isoBrightness2)" d="M1.7,2 3.4,1 3.4,1.00 1.7,2.00 z" />
-        </g>
-    
-        <g transform="translate(-3.40 8.00)">
-          <title>2026-07-31: 0</title>
-          <path fill="#ebedf0" d="M1.7,2 0,1 1.7,0 3.4,1 z" />
-          <path fill="#ebedf0" filter="url(#isoBrightness1)" d="M0,1 1.7,2 1.7,2.00 0,1.00 z" />
-          <path fill="#ebedf0" filter="url(#isoBrightness2)" d="M1.7,2 3.4,1 3.4,1.00 1.7,2.00 z" />
-        </g>
-    
-        <g transform="translate(-5.10 9.00)">
-          <title>2026-08-01: 0</title>
-          <path fill="#ebedf0" d="M1.7,2 0,1 1.7,0 3.4,1 z" />
-          <path fill="#ebedf0" filter="url(#isoBrightness1)" d="M0,1 1.7,2 1.7,2.00 0,1.00 z" />
-          <path fill="#ebedf0" filter="url(#isoBrightness2)" d="M1.7,2 3.4,1 3.4,1.00 1.7,2.00 z" />
-        </g>
-    
-        <g transform="translate(-6.80 10.00)">
-          <title>2026-08-02: 0</title>
-          <path fill="#ebedf0" d="M1.7,2 0,1 1.7,0 3.4,1 z" />
-          <path fill="#ebedf0" filter="url(#isoBrightness1)" d="M0,1 1.7,2 1.7,2.00 0,1.00 z" />
-          <path fill="#ebedf0" filter="url(#isoBrightness2)" d="M1.7,2 3.4,1 3.4,1.00 1.7,2.00 z" />
-        </g>
-    
-        <g transform="translate(-8.50 11.00)">
-          <title>2026-08-03: 0</title>
-          <path fill="#ebedf0" d="M1.7,2 0,1 1.7,0 3.4,1 z" />
-          <path fill="#ebedf0" filter="url(#isoBrightness1)" d="M0,1 1.7,2 1.7,2.00 0,1.00 z" />
-          <path fill="#ebedf0" filter="url(#isoBrightness2)" d="M1.7,2 3.4,1 3.4,1.00 1.7,2.00 z" />
-        </g>
-    
-        <g transform="translate(-10.20 12.00)">
-          <title>2026-08-04: 0</title>
-          <path fill="#ebedf0" d="M1.7,2 0,1 1.7,0 3.4,1 z" />
-          <path fill="#ebedf0" filter="url(#isoBrightness1)" d="M0,1 1.7,2 1.7,2.00 0,1.00 z" />
-          <path fill="#ebedf0" filter="url(#isoBrightness2)" d="M1.7,2 3.4,1 3.4,1.00 1.7,2.00 z" />
-        </g>
-    </g>
-    <g transform="translate(11.90 7.00)">
-    
-        <g transform="translate(-0.00 5.61)">
-          <title>2026-08-05: 5</title>
-          <path fill="#9be9a8" d="M1.7,2 0,1 1.7,0 3.4,1 z" />
-          <path fill="#9be9a8" filter="url(#isoBrightness1)" d="M0,1 1.7,2 1.7,2.39 0,1.39 z" />
-          <path fill="#9be9a8" filter="url(#isoBrightness2)" d="M1.7,2 3.4,1 3.4,1.39 1.7,2.39 z" />
-        </g>
-    
-        <g transform="translate(-1.70 6.92)">
-          <title>2026-08-06: 1</title>
-          <path fill="#9be9a8" d="M1.7,2 0,1 1.7,0 3.4,1 z" />
-          <path fill="#9be9a8" filter="url(#isoBrightness1)" d="M0,1 1.7,2 1.7,2.08 0,1.08 z" />
-          <path fill="#9be9a8" filter="url(#isoBrightness2)" d="M1.7,2 3.4,1 3.4,1.08 1.7,2.08 z" />
-        </g>
-    
-        <g transform="translate(-3.40 8.00)">
-          <title>2026-08-07: 0</title>
-          <path fill="#ebedf0" d="M1.7,2 0,1 1.7,0 3.4,1 z" />
-          <path fill="#ebedf0" filter="url(#isoBrightness1)" d="M0,1 1.7,2 1.7,2.00 0,1.00 z" />
-          <path fill="#ebedf0" filter="url(#isoBrightness2)" d="M1.7,2 3.4,1 3.4,1.00 1.7,2.00 z" />
-        </g>
-    
-        <g transform="translate(-5.10 9.00)">
-          <title>2026-08-08: 0</title>
-          <path fill="#ebedf0" d="M1.7,2 0,1 1.7,0 3.4,1 z" />
-          <path fill="#ebedf0" filter="url(#isoBrightness1)" d="M0,1 1.7,2 1.7,2.00 0,1.00 z" />
-          <path fill="#ebedf0" filter="url(#isoBrightness2)" d="M1.7,2 3.4,1 3.4,1.00 1.7,2.00 z" />
-        </g>
-    
-        <g transform="translate(-6.80 10.00)">
-          <title>2026-08-09: 0</title>
-          <path fill="#ebedf0" d="M1.7,2 0,1 1.7,0 3.4,1 z" />
-          <path fill="#ebedf0" filter="url(#isoBrightness1)" d="M0,1 1.7,2 1.7,2.00 0,1.00 z" />
-          <path fill="#ebedf0" filter="url(#isoBrightness2)" d="M1.7,2 3.4,1 3.4,1.00 1.7,2.00 z" />
-        </g>
-    
-        <g transform="translate(-8.50 11.00)">
-          <title>2026-08-10: 0</title>
-          <path fill="#ebedf0" d="M1.7,2 0,1 1.7,0 3.4,1 z" />
-          <path fill="#ebedf0" filter="url(#isoBrightness1)" d="M0,1 1.7,2 1.7,2.00 0,1.00 z" />
-          <path fill="#ebedf0" filter="url(#isoBrightness2)" d="M1.7,2 3.4,1 3.4,1.00 1.7,2.00 z" />
-        </g>
-    
-        <g transform="translate(-10.20 12.00)">
-          <title>2026-08-11: 0</title>
-          <path fill="#ebedf0" d="M1.7,2 0,1 1.7,0 3.4,1 z" />
-          <path fill="#ebedf0" filter="url(#isoBrightness1)" d="M0,1 1.7,2 1.7,2.00 0,1.00 z" />
-          <path fill="#ebedf0" filter="url(#isoBrightness2)" d="M1.7,2 3.4,1 3.4,1.00 1.7,2.00 z" />
-        </g>
-    </g>
-    <g transform="translate(13.60 8.00)">
-    
-        <g transform="translate(-0.00 6.00)">
-          <title>2026-08-12: 0</title>
-          <path fill="#ebedf0" d="M1.7,2 0,1 1.7,0 3.4,1 z" />
-          <path fill="#ebedf0" filter="url(#isoBrightness1)" d="M0,1 1.7,2 1.7,2.00 0,1.00 z" />
-          <path fill="#ebedf0" filter="url(#isoBrightness2)" d="M1.7,2 3.4,1 3.4,1.00 1.7,2.00 z" />
-        </g>
-    
-        <g transform="translate(-1.70 6.45)">
-          <title>2026-08-13: 7</title>
-          <path fill="#9be9a8" d="M1.7,2 0,1 1.7,0 3.4,1 z" />
-          <path fill="#9be9a8" filter="url(#isoBrightness1)" d="M0,1 1.7,2 1.7,2.55 0,1.55 z" />
-          <path fill="#9be9a8" filter="url(#isoBrightness2)" d="M1.7,2 3.4,1 3.4,1.55 1.7,2.55 z" />
-        </g>
-    
-        <g transform="translate(-3.40 8.00)">
-          <title>2026-08-14: 0</title>
-          <path fill="#ebedf0" d="M1.7,2 0,1 1.7,0 3.4,1 z" />
-          <path fill="#ebedf0" filter="url(#isoBrightness1)" d="M0,1 1.7,2 1.7,2.00 0,1.00 z" />
-          <path fill="#ebedf0" filter="url(#isoBrightness2)" d="M1.7,2 3.4,1 3.4,1.00 1.7,2.00 z" />
-        </g>
-    
-        <g transform="translate(-5.10 9.00)">
-          <title>2026-08-15: 0</title>
-          <path fill="#ebedf0" d="M1.7,2 0,1 1.7,0 3.4,1 z" />
-          <path fill="#ebedf0" filter="url(#isoBrightness1)" d="M0,1 1.7,2 1.7,2.00 0,1.00 z" />
-          <path fill="#ebedf0" filter="url(#isoBrightness2)" d="M1.7,2 3.4,1 3.4,1.00 1.7,2.00 z" />
-        </g>
-    
-        <g transform="translate(-6.80 9.69)">
-          <title>2026-08-16: 4</title>
-          <path fill="#9be9a8" d="M1.7,2 0,1 1.7,0 3.4,1 z" />
-          <path fill="#9be9a8" filter="url(#isoBrightness1)" d="M0,1 1.7,2 1.7,2.31 0,1.31 z" />
-          <path fill="#9be9a8" filter="url(#isoBrightness2)" d="M1.7,2 3.4,1 3.4,1.31 1.7,2.31 z" />
-        </g>
-    
-        <g transform="translate(-8.50 10.69)">
-          <title>2026-08-17: 4</title>
-          <path fill="#9be9a8" d="M1.7,2 0,1 1.7,0 3.4,1 z" />
-          <path fill="#9be9a8" filter="url(#isoBrightness1)" d="M0,1 1.7,2 1.7,2.31 0,1.31 z" />
-          <path fill="#9be9a8" filter="url(#isoBrightness2)" d="M1.7,2 3.4,1 3.4,1.31 1.7,2.31 z" />
-        </g>
-    
-        <g transform="translate(-10.20 11.61)">
-          <title>2026-08-18: 5</title>
-          <path fill="#9be9a8" d="M1.7,2 0,1 1.7,0 3.4,1 z" />
-          <path fill="#9be9a8" filter="url(#isoBrightness1)" d="M0,1 1.7,2 1.7,2.39 0,1.39 z" />
-          <path fill="#9be9a8" filter="url(#isoBrightness2)" d="M1.7,2 3.4,1 3.4,1.39 1.7,2.39 z" />
-        </g>
-    </g>
-    <g transform="translate(15.30 9.00)">
-    
-        <g transform="translate(-0.00 5.92)">
-          <title>2026-08-19: 1</title>
-          <path fill="#9be9a8" d="M1.7,2 0,1 1.7,0 3.4,1 z" />
-          <path fill="#9be9a8" filter="url(#isoBrightness1)" d="M0,1 1.7,2 1.7,2.08 0,1.08 z" />
-          <path fill="#9be9a8" filter="url(#isoBrightness2)" d="M1.7,2 3.4,1 3.4,1.08 1.7,2.08 z" />
-        </g>
-    
-        <g transform="translate(-1.70 7.00)">
-          <title>2026-08-20: 0</title>
-          <path fill="#ebedf0" d="M1.7,2 0,1 1.7,0 3.4,1 z" />
-          <path fill="#ebedf0" filter="url(#isoBrightness1)" d="M0,1 1.7,2 1.7,2.00 0,1.00 z" />
-          <path fill="#ebedf0" filter="url(#isoBrightness2)" d="M1.7,2 3.4,1 3.4,1.00 1.7,2.00 z" />
-        </g>
-    
-        <g transform="translate(-3.40 7.77)">
-          <title>2026-08-21: 3</title>
-          <path fill="#9be9a8" d="M1.7,2 0,1 1.7,0 3.4,1 z" />
-          <path fill="#9be9a8" filter="url(#isoBrightness1)" d="M0,1 1.7,2 1.7,2.23 0,1.23 z" />
-          <path fill="#9be9a8" filter="url(#isoBrightness2)" d="M1.7,2 3.4,1 3.4,1.23 1.7,2.23 z" />
-        </g>
-    
-        <g transform="translate(-5.10 9.00)">
-          <title>2026-08-22: 0</title>
-          <path fill="#ebedf0" d="M1.7,2 0,1 1.7,0 3.4,1 z" />
-          <path fill="#ebedf0" filter="url(#isoBrightness1)" d="M0,1 1.7,2 1.7,2.00 0,1.00 z" />
-          <path fill="#ebedf0" filter="url(#isoBrightness2)" d="M1.7,2 3.4,1 3.4,1.00 1.7,2.00 z" />
-        </g>
-    
-        <g transform="translate(-6.80 10.00)">
-          <title>2026-08-23: 0</title>
-          <path fill="#ebedf0" d="M1.7,2 0,1 1.7,0 3.4,1 z" />
-          <path fill="#ebedf0" filter="url(#isoBrightness1)" d="M0,1 1.7,2 1.7,2.00 0,1.00 z" />
-          <path fill="#ebedf0" filter="url(#isoBrightness2)" d="M1.7,2 3.4,1 3.4,1.00 1.7,2.00 z" />
-        </g>
-    
-        <g transform="translate(-8.50 11.00)">
-          <title>2026-08-24: 0</title>
-          <path fill="#ebedf0" d="M1.7,2 0,1 1.7,0 3.4,1 z" />
-          <path fill="#ebedf0" filter="url(#isoBrightness1)" d="M0,1 1.7,2 1.7,2.00 0,1.00 z" />
-          <path fill="#ebedf0" filter="url(#isoBrightness2)" d="M1.7,2 3.4,1 3.4,1.00 1.7,2.00 z" />
-        </g>
-    
-        <g transform="translate(-10.20 11.69)">
-          <title>2026-08-25: 4</title>
-          <path fill="#9be9a8" d="M1.7,2 0,1 1.7,0 3.4,1 z" />
-          <path fill="#9be9a8" filter="url(#isoBrightness1)" d="M0,1 1.7,2 1.7,2.31 0,1.31 z" />
-          <path fill="#9be9a8" filter="url(#isoBrightness2)" d="M1.7,2 3.4,1 3.4,1.31 1.7,2.31 z" />
-        </g>
-    </g>
-    <g transform="translate(17.00 10.00)">
-    
-        <g transform="translate(-0.00 6.00)">
-          <title>2026-08-26: 0</title>
-          <path fill="#ebedf0" d="M1.7,2 0,1 1.7,0 3.4,1 z" />
-          <path fill="#ebedf0" filter="url(#isoBrightness1)" d="M0,1 1.7,2 1.7,2.00 0,1.00 z" />
-          <path fill="#ebedf0" filter="url(#isoBrightness2)" d="M1.7,2 3.4,1 3.4,1.00 1.7,2.00 z" />
-        </g>
-    
-        <g transform="translate(-1.70 7.00)">
-          <title>2026-08-27: 0</title>
-          <path fill="#ebedf0" d="M1.7,2 0,1 1.7,0 3.4,1 z" />
-          <path fill="#ebedf0" filter="url(#isoBrightness1)" d="M0,1 1.7,2 1.7,2.00 0,1.00 z" />
-          <path fill="#ebedf0" filter="url(#isoBrightness2)" d="M1.7,2 3.4,1 3.4,1.00 1.7,2.00 z" />
-        </g>
-    
-        <g transform="translate(-3.40 8.00)">
-          <title>2026-08-28: 0</title>
-          <path fill="#ebedf0" d="M1.7,2 0,1 1.7,0 3.4,1 z" />
-          <path fill="#ebedf0" filter="url(#isoBrightness1)" d="M0,1 1.7,2 1.7,2.00 0,1.00 z" />
-          <path fill="#ebedf0" filter="url(#isoBrightness2)" d="M1.7,2 3.4,1 3.4,1.00 1.7,2.00 z" />
-        </g>
-    
-        <g transform="translate(-5.10 9.00)">
-          <title>2026-08-29: 0</title>
-          <path fill="#ebedf0" d="M1.7,2 0,1 1.7,0 3.4,1 z" />
-          <path fill="#ebedf0" filter="url(#isoBrightness1)" d="M0,1 1.7,2 1.7,2.00 0,1.00 z" />
-          <path fill="#ebedf0" filter="url(#isoBrightness2)" d="M1.7,2 3.4,1 3.4,1.00 1.7,2.00 z" />
-        </g>
-    
-        <g transform="translate(-6.80 10.00)">
-          <title>2026-08-30: 0</title>
-          <path fill="#ebedf0" d="M1.7,2 0,1 1.7,0 3.4,1 z" />
-          <path fill="#ebedf0" filter="url(#isoBrightness1)" d="M0,1 1.7,2 1.7,2.00 0,1.00 z" />
-          <path fill="#ebedf0" filter="url(#isoBrightness2)" d="M1.7,2 3.4,1 3.4,1.00 1.7,2.00 z" />
-        </g>
-    
-        <g transform="translate(-8.50 11.00)">
-          <title>2026-08-31: 0</title>
-          <path fill="#ebedf0" d="M1.7,2 0,1 1.7,0 3.4,1 z" />
-          <path fill="#ebedf0" filter="url(#isoBrightness1)" d="M0,1 1.7,2 1.7,2.00 0,1.00 z" />
-          <path fill="#ebedf0" filter="url(#isoBrightness2)" d="M1.7,2 3.4,1 3.4,1.00 1.7,2.00 z" />
-        </g>
-    
-        <g transform="translate(-10.20 11.92)">
-          <title>2026-09-01: 1</title>
-          <path fill="#9be9a8" d="M1.7,2 0,1 1.7,0 3.4,1 z" />
-          <path fill="#9be9a8" filter="url(#isoBrightness1)" d="M0,1 1.7,2 1.7,2.08 0,1.08 z" />
-          <path fill="#9be9a8" filter="url(#isoBrightness2)" d="M1.7,2 3.4,1 3.4,1.08 1.7,2.08 z" />
-        </g>
-    </g>
-    <g transform="translate(18.70 11.00)">
-    
-        <g transform="translate(-0.00 6.00)">
-          <title>2026-09-02: 0</title>
-          <path fill="#ebedf0" d="M1.7,2 0,1 1.7,0 3.4,1 z" />
-          <path fill="#ebedf0" filter="url(#isoBrightness1)" d="M0,1 1.7,2 1.7,2.00 0,1.00 z" />
-          <path fill="#ebedf0" filter="url(#isoBrightness2)" d="M1.7,2 3.4,1 3.4,1.00 1.7,2.00 z" />
-        </g>
-    
-        <g transform="translate(-1.70 6.92)">
-          <title>2026-09-03: 1</title>
-          <path fill="#9be9a8" d="M1.7,2 0,1 1.7,0 3.4,1 z" />
-          <path fill="#9be9a8" filter="url(#isoBrightness1)" d="M0,1 1.7,2 1.7,2.08 0,1.08 z" />
-          <path fill="#9be9a8" filter="url(#isoBrightness2)" d="M1.7,2 3.4,1 3.4,1.08 1.7,2.08 z" />
-        </g>
-    
-        <g transform="translate(-3.40 8.00)">
-          <title>2026-09-04: 0</title>
-          <path fill="#ebedf0" d="M1.7,2 0,1 1.7,0 3.4,1 z" />
-          <path fill="#ebedf0" filter="url(#isoBrightness1)" d="M0,1 1.7,2 1.7,2.00 0,1.00 z" />
-          <path fill="#ebedf0" filter="url(#isoBrightness2)" d="M1.7,2 3.4,1 3.4,1.00 1.7,2.00 z" />
-        </g>
-    
-        <g transform="translate(-5.10 9.00)">
-          <title>2026-09-05: 0</title>
-          <path fill="#ebedf0" d="M1.7,2 0,1 1.7,0 3.4,1 z" />
-          <path fill="#ebedf0" filter="url(#isoBrightness1)" d="M0,1 1.7,2 1.7,2.00 0,1.00 z" />
-          <path fill="#ebedf0" filter="url(#isoBrightness2)" d="M1.7,2 3.4,1 3.4,1.00 1.7,2.00 z" />
-        </g>
-    
-        <g transform="translate(-6.80 10.00)">
-          <title>2026-09-06: 0</title>
-          <path fill="#ebedf0" d="M1.7,2 0,1 1.7,0 3.4,1 z" />
-          <path fill="#ebedf0" filter="url(#isoBrightness1)" d="M0,1 1.7,2 1.7,2.00 0,1.00 z" />
-          <path fill="#ebedf0" filter="url(#isoBrightness2)" d="M1.7,2 3.4,1 3.4,1.00 1.7,2.00 z" />
-        </g>
-    
-        <g transform="translate(-8.50 11.00)">
-          <title>2026-09-07: 0</title>
-          <path fill="#ebedf0" d="M1.7,2 0,1 1.7,0 3.4,1 z" />
-          <path fill="#ebedf0" filter="url(#isoBrightness1)" d="M0,1 1.7,2 1.7,2.00 0,1.00 z" />
-          <path fill="#ebedf0" filter="url(#isoBrightness2)" d="M1.7,2 3.4,1 3.4,1.00 1.7,2.00 z" />
-        </g>
-    
-        <g transform="translate(-10.20 12.00)">
-          <title>2026-09-08: 0</title>
-          <path fill="#ebedf0" d="M1.7,2 0,1 1.7,0 3.4,1 z" />
-          <path fill="#ebedf0" filter="url(#isoBrightness1)" d="M0,1 1.7,2 1.7,2.00 0,1.00 z" />
-          <path fill="#ebedf0" filter="url(#isoBrightness2)" d="M1.7,2 3.4,1 3.4,1.00 1.7,2.00 z" />
-        </g>
-    </g>
-    <g transform="translate(20.40 12.00)">
-    
-        <g transform="translate(-0.00 6.00)">
-          <title>2026-09-09: 0</title>
-          <path fill="#ebedf0" d="M1.7,2 0,1 1.7,0 3.4,1 z" />
-          <path fill="#ebedf0" filter="url(#isoBrightness1)" d="M0,1 1.7,2 1.7,2.00 0,1.00 z" />
-          <path fill="#ebedf0" filter="url(#isoBrightness2)" d="M1.7,2 3.4,1 3.4,1.00 1.7,2.00 z" />
-        </g>
-    
-        <g transform="translate(-1.70 7.00)">
-          <title>2026-09-10: 0</title>
-          <path fill="#ebedf0" d="M1.7,2 0,1 1.7,0 3.4,1 z" />
-          <path fill="#ebedf0" filter="url(#isoBrightness1)" d="M0,1 1.7,2 1.7,2.00 0,1.00 z" />
-          <path fill="#ebedf0" filter="url(#isoBrightness2)" d="M1.7,2 3.4,1 3.4,1.00 1.7,2.00 z" />
-        </g>
-    
-        <g transform="translate(-3.40 8.00)">
-          <title>2026-09-11: 0</title>
-          <path fill="#ebedf0" d="M1.7,2 0,1 1.7,0 3.4,1 z" />
-          <path fill="#ebedf0" filter="url(#isoBrightness1)" d="M0,1 1.7,2 1.7,2.00 0,1.00 z" />
-          <path fill="#ebedf0" filter="url(#isoBrightness2)" d="M1.7,2 3.4,1 3.4,1.00 1.7,2.00 z" />
-        </g>
-    
-        <g transform="translate(-5.10 9.00)">
-          <title>2026-09-12: 0</title>
-          <path fill="#ebedf0" d="M1.7,2 0,1 1.7,0 3.4,1 z" />
-          <path fill="#ebedf0" filter="url(#isoBrightness1)" d="M0,1 1.7,2 1.7,2.00 0,1.00 z" />
-          <path fill="#ebedf0" filter="url(#isoBrightness2)" d="M1.7,2 3.4,1 3.4,1.00 1.7,2.00 z" />
-        </g>
-    
-        <g transform="translate(-6.80 10.00)">
-          <title>2026-09-13: 0</title>
-          <path fill="#ebedf0" d="M1.7,2 0,1 1.7,0 3.4,1 z" />
-          <path fill="#ebedf0" filter="url(#isoBrightness1)" d="M0,1 1.7,2 1.7,2.00 0,1.00 z" />
-          <path fill="#ebedf0" filter="url(#isoBrightness2)" d="M1.7,2 3.4,1 3.4,1.00 1.7,2.00 z" />
-        </g>
-    
-        <g transform="translate(-8.50 11.00)">
-          <title>2026-09-14: 0</title>
-          <path fill="#ebedf0" d="M1.7,2 0,1 1.7,0 3.4,1 z" />
-          <path fill="#ebedf0" filter="url(#isoBrightness1)" d="M0,1 1.7,2 1.7,2.00 0,1.00 z" />
-          <path fill="#ebedf0" filter="url(#isoBrightness2)" d="M1.7,2 3.4,1 3.4,1.00 1.7,2.00 z" />
-        </g>
-    
-        <g transform="translate(-10.20 12.00)">
-          <title>2026-09-15: 0</title>
-          <path fill="#ebedf0" d="M1.7,2 0,1 1.7,0 3.4,1 z" />
-          <path fill="#ebedf0" filter="url(#isoBrightness1)" d="M0,1 1.7,2 1.7,2.00 0,1.00 z" />
-          <path fill="#ebedf0" filter="url(#isoBrightness2)" d="M1.7,2 3.4,1 3.4,1.00 1.7,2.00 z" />
-        </g>
-    </g>
-    <g transform="translate(22.10 13.00)">
-    
-        <g transform="translate(-0.00 6.00)">
-          <title>2026-09-16: 0</title>
-          <path fill="#ebedf0" d="M1.7,2 0,1 1.7,0 3.4,1 z" />
-          <path fill="#ebedf0" filter="url(#isoBrightness1)" d="M0,1 1.7,2 1.7,2.00 0,1.00 z" />
-          <path fill="#ebedf0" filter="url(#isoBrightness2)" d="M1.7,2 3.4,1 3.4,1.00 1.7,2.00 z" />
-        </g>
-    
-        <g transform="translate(-1.70 7.00)">
-          <title>2026-09-17: 0</title>
-          <path fill="#ebedf0" d="M1.7,2 0,1 1.7,0 3.4,1 z" />
-          <path fill="#ebedf0" filter="url(#isoBrightness1)" d="M0,1 1.7,2 1.7,2.00 0,1.00 z" />
-          <path fill="#ebedf0" filter="url(#isoBrightness2)" d="M1.7,2 3.4,1 3.4,1.00 1.7,2.00 z" />
-        </g>
-    
-        <g transform="translate(-3.40 8.00)">
-          <title>2026-09-18: 0</title>
-          <path fill="#ebedf0" d="M1.7,2 0,1 1.7,0 3.4,1 z" />
-          <path fill="#ebedf0" filter="url(#isoBrightness1)" d="M0,1 1.7,2 1.7,2.00 0,1.00 z" />
-          <path fill="#ebedf0" filter="url(#isoBrightness2)" d="M1.7,2 3.4,1 3.4,1.00 1.7,2.00 z" />
-        </g>
-    
-        <g transform="translate(-5.10 9.00)">
-          <title>2026-09-19: 0</title>
-          <path fill="#ebedf0" d="M1.7,2 0,1 1.7,0 3.4,1 z" />
-          <path fill="#ebedf0" filter="url(#isoBrightness1)" d="M0,1 1.7,2 1.7,2.00 0,1.00 z" />
-          <path fill="#ebedf0" filter="url(#isoBrightness2)" d="M1.7,2 3.4,1 3.4,1.00 1.7,2.00 z" />
-        </g>
-    
-        <g transform="translate(-6.80 10.00)">
-          <title>2026-09-20: 0</title>
-          <path fill="#ebedf0" d="M1.7,2 0,1 1.7,0 3.4,1 z" />
-          <path fill="#ebedf0" filter="url(#isoBrightness1)" d="M0,1 1.7,2 1.7,2.00 0,1.00 z" />
-          <path fill="#ebedf0" filter="url(#isoBrightness2)" d="M1.7,2 3.4,1 3.4,1.00 1.7,2.00 z" />
-        </g>
-    
-        <g transform="translate(-8.50 11.00)">
-          <title>2026-09-21: 0</title>
-          <path fill="#ebedf0" d="M1.7,2 0,1 1.7,0 3.4,1 z" />
-          <path fill="#ebedf0" filter="url(#isoBrightness1)" d="M0,1 1.7,2 1.7,2.00 0,1.00 z" />
-          <path fill="#ebedf0" filter="url(#isoBrightness2)" d="M1.7,2 3.4,1 3.4,1.00 1.7,2.00 z" />
-        </g>
-    
-        <g transform="translate(-10.20 12.00)">
-          <title>2026-09-22: 0</title>
-          <path fill="#ebedf0" d="M1.7,2 0,1 1.7,0 3.4,1 z" />
-          <path fill="#ebedf0" filter="url(#isoBrightness1)" d="M0,1 1.7,2 1.7,2.00 0,1.00 z" />
-          <path fill="#ebedf0" filter="url(#isoBrightness2)" d="M1.7,2 3.4,1 3.4,1.00 1.7,2.00 z" />
-        </g>
-    </g>
-    <g transform="translate(23.80 14.00)">
-    
-        <g transform="translate(-0.00 6.00)">
-          <title>2026-09-23: 0</title>
-          <path fill="#ebedf0" d="M1.7,2 0,1 1.7,0 3.4,1 z" />
-          <path fill="#ebedf0" filter="url(#isoBrightness1)" d="M0,1 1.7,2 1.7,2.00 0,1.00 z" />
-          <path fill="#ebedf0" filter="url(#isoBrightness2)" d="M1.7,2 3.4,1 3.4,1.00 1.7,2.00 z" />
-        </g>
-    
-        <g transform="translate(-1.70 7.00)">
-          <title>2026-09-24: 0</title>
-          <path fill="#ebedf0" d="M1.7,2 0,1 1.7,0 3.4,1 z" />
-          <path fill="#ebedf0" filter="url(#isoBrightness1)" d="M0,1 1.7,2 1.7,2.00 0,1.00 z" />
-          <path fill="#ebedf0" filter="url(#isoBrightness2)" d="M1.7,2 3.4,1 3.4,1.00 1.7,2.00 z" />
-        </g>
-    
-        <g transform="translate(-3.40 8.00)">
-          <title>2026-09-25: 0</title>
-          <path fill="#ebedf0" d="M1.7,2 0,1 1.7,0 3.4,1 z" />
-          <path fill="#ebedf0" filter="url(#isoBrightness1)" d="M0,1 1.7,2 1.7,2.00 0,1.00 z" />
-          <path fill="#ebedf0" filter="url(#isoBrightness2)" d="M1.7,2 3.4,1 3.4,1.00 1.7,2.00 z" />
-        </g>
-    
-        <g transform="translate(-5.10 9.00)">
-          <title>2026-09-26: 0</title>
-          <path fill="#ebedf0" d="M1.7,2 0,1 1.7,0 3.4,1 z" />
-          <path fill="#ebedf0" filter="url(#isoBrightness1)" d="M0,1 1.7,2 1.7,2.00 0,1.00 z" />
-          <path fill="#ebedf0" filter="url(#isoBrightness2)" d="M1.7,2 3.4,1 3.4,1.00 1.7,2.00 z" />
-        </g>
-    
-        <g transform="translate(-6.80 10.00)">
-          <title>2026-09-27: 0</title>
-          <path fill="#ebedf0" d="M1.7,2 0,1 1.7,0 3.4,1 z" />
-          <path fill="#ebedf0" filter="url(#isoBrightness1)" d="M0,1 1.7,2 1.7,2.00 0,1.00 z" />
-          <path fill="#ebedf0" filter="url(#isoBrightness2)" d="M1.7,2 3.4,1 3.4,1.00 1.7,2.00 z" />
-        </g>
-    
-        <g transform="translate(-8.50 11.00)">
-          <title>2026-09-28: 0</title>
-          <path fill="#ebedf0" d="M1.7,2 0,1 1.7,0 3.4,1 z" />
-          <path fill="#ebedf0" filter="url(#isoBrightness1)" d="M0,1 1.7,2 1.7,2.00 0,1.00 z" />
-          <path fill="#ebedf0" filter="url(#isoBrightness2)" d="M1.7,2 3.4,1 3.4,1.00 1.7,2.00 z" />
-        </g>
-    
-        <g transform="translate(-10.20 12.00)">
-          <title>2026-09-29: 0</title>
-          <path fill="#ebedf0" d="M1.7,2 0,1 1.7,0 3.4,1 z" />
-          <path fill="#ebedf0" filter="url(#isoBrightness1)" d="M0,1 1.7,2 1.7,2.00 0,1.00 z" />
-          <path fill="#ebedf0" filter="url(#isoBrightness2)" d="M1.7,2 3.4,1 3.4,1.00 1.7,2.00 z" />
-        </g>
-    </g>
-    <g transform="translate(25.50 15.00)">
-    
-        <g transform="translate(-0.00 5.77)">
-          <title>2026-09-30: 3</title>
-          <path fill="#9be9a8" d="M1.7,2 0,1 1.7,0 3.4,1 z" />
-          <path fill="#9be9a8" filter="url(#isoBrightness1)" d="M0,1 1.7,2 1.7,2.23 0,1.23 z" />
-          <path fill="#9be9a8" filter="url(#isoBrightness2)" d="M1.7,2 3.4,1 3.4,1.23 1.7,2.23 z" />
-        </g>
-    
-        <g transform="translate(-1.70 6.53)">
-          <title>2026-10-01: 6</title>
-          <path fill="#9be9a8" d="M1.7,2 0,1 1.7,0 3.4,1 z" />
-          <path fill="#9be9a8" filter="url(#isoBrightness1)" d="M0,1 1.7,2 1.7,2.47 0,1.47 z" />
-          <path fill="#9be9a8" filter="url(#isoBrightness2)" d="M1.7,2 3.4,1 3.4,1.47 1.7,2.47 z" />
-        </g>
-    
-        <g transform="translate(-3.40 8.00)">
-          <title>2026-10-02: 0</title>
-          <path fill="#ebedf0" d="M1.7,2 0,1 1.7,0 3.4,1 z" />
-          <path fill="#ebedf0" filter="url(#isoBrightness1)" d="M0,1 1.7,2 1.7,2.00 0,1.00 z" />
-          <path fill="#ebedf0" filter="url(#isoBrightness2)" d="M1.7,2 3.4,1 3.4,1.00 1.7,2.00 z" />
-        </g>
-    
-        <g transform="translate(-5.10 9.00)">
-          <title>2026-10-03: 0</title>
-          <path fill="#ebedf0" d="M1.7,2 0,1 1.7,0 3.4,1 z" />
-          <path fill="#ebedf0" filter="url(#isoBrightness1)" d="M0,1 1.7,2 1.7,2.00 0,1.00 z" />
-          <path fill="#ebedf0" filter="url(#isoBrightness2)" d="M1.7,2 3.4,1 3.4,1.00 1.7,2.00 z" />
-        </g>
-    
-        <g transform="translate(-6.80 9.69)">
-          <title>2026-10-04: 4</title>
-          <path fill="#9be9a8" d="M1.7,2 0,1 1.7,0 3.4,1 z" />
-          <path fill="#9be9a8" filter="url(#isoBrightness1)" d="M0,1 1.7,2 1.7,2.31 0,1.31 z" />
-          <path fill="#9be9a8" filter="url(#isoBrightness2)" d="M1.7,2 3.4,1 3.4,1.31 1.7,2.31 z" />
-        </g>
-    
-        <g transform="translate(-8.50 9.99)">
-          <title>2026-10-05: 13</title>
-          <path fill="#9be9a8" d="M1.7,2 0,1 1.7,0 3.4,1 z" />
-          <path fill="#9be9a8" filter="url(#isoBrightness1)" d="M0,1 1.7,2 1.7,3.01 0,2.01 z" />
-          <path fill="#9be9a8" filter="url(#isoBrightness2)" d="M1.7,2 3.4,1 3.4,2.01 1.7,3.01 z" />
-        </g>
-    
-        <g transform="translate(-10.20 11.53)">
-          <title>2026-10-06: 6</title>
-          <path fill="#9be9a8" d="M1.7,2 0,1 1.7,0 3.4,1 z" />
-          <path fill="#9be9a8" filter="url(#isoBrightness1)" d="M0,1 1.7,2 1.7,2.47 0,1.47 z" />
-          <path fill="#9be9a8" filter="url(#isoBrightness2)" d="M1.7,2 3.4,1 3.4,1.47 1.7,2.47 z" />
-        </g>
-    </g>
-    <g transform="translate(27.20 16.00)">
-    
-        <g transform="translate(-0.00 5.22)">
-          <title>2026-10-07: 10</title>
-          <path fill="#9be9a8" d="M1.7,2 0,1 1.7,0 3.4,1 z" />
-          <path fill="#9be9a8" filter="url(#isoBrightness1)" d="M0,1 1.7,2 1.7,2.78 0,1.78 z" />
-          <path fill="#9be9a8" filter="url(#isoBrightness2)" d="M1.7,2 3.4,1 3.4,1.78 1.7,2.78 z" />
-        </g>
-    
-        <g transform="translate(-1.70 7.00)">
-          <title>2026-10-08: 0</title>
-          <path fill="#ebedf0" d="M1.7,2 0,1 1.7,0 3.4,1 z" />
-          <path fill="#ebedf0" filter="url(#isoBrightness1)" d="M0,1 1.7,2 1.7,2.00 0,1.00 z" />
-          <path fill="#ebedf0" filter="url(#isoBrightness2)" d="M1.7,2 3.4,1 3.4,1.00 1.7,2.00 z" />
-        </g>
-    
-        <g transform="translate(-3.40 7.92)">
-          <title>2026-10-09: 1</title>
-          <path fill="#9be9a8" d="M1.7,2 0,1 1.7,0 3.4,1 z" />
-          <path fill="#9be9a8" filter="url(#isoBrightness1)" d="M0,1 1.7,2 1.7,2.08 0,1.08 z" />
-          <path fill="#9be9a8" filter="url(#isoBrightness2)" d="M1.7,2 3.4,1 3.4,1.08 1.7,2.08 z" />
-        </g>
-    
-        <g transform="translate(-5.10 6.97)">
-          <title>2026-10-10: 26</title>
-          <path fill="#40c463" d="M1.7,2 0,1 1.7,0 3.4,1 z" />
-          <path fill="#40c463" filter="url(#isoBrightness1)" d="M0,1 1.7,2 1.7,4.03 0,3.03 z" />
-          <path fill="#40c463" filter="url(#isoBrightness2)" d="M1.7,2 3.4,1 3.4,3.03 1.7,4.03 z" />
-        </g>
-    
-        <g transform="translate(-6.80 10.00)">
-          <title>2026-10-11: 0</title>
-          <path fill="#ebedf0" d="M1.7,2 0,1 1.7,0 3.4,1 z" />
-          <path fill="#ebedf0" filter="url(#isoBrightness1)" d="M0,1 1.7,2 1.7,2.00 0,1.00 z" />
-          <path fill="#ebedf0" filter="url(#isoBrightness2)" d="M1.7,2 3.4,1 3.4,1.00 1.7,2.00 z" />
-        </g>
-    
-        <g transform="translate(-8.50 11.00)">
-          <title>2026-10-12: 0</title>
-          <path fill="#ebedf0" d="M1.7,2 0,1 1.7,0 3.4,1 z" />
-          <path fill="#ebedf0" filter="url(#isoBrightness1)" d="M0,1 1.7,2 1.7,2.00 0,1.00 z" />
-          <path fill="#ebedf0" filter="url(#isoBrightness2)" d="M1.7,2 3.4,1 3.4,1.00 1.7,2.00 z" />
-        </g>
-    
-        <g transform="translate(-10.20 11.84)">
-          <title>2026-10-13: 2</title>
-          <path fill="#9be9a8" d="M1.7,2 0,1 1.7,0 3.4,1 z" />
-          <path fill="#9be9a8" filter="url(#isoBrightness1)" d="M0,1 1.7,2 1.7,2.16 0,1.16 z" />
-          <path fill="#9be9a8" filter="url(#isoBrightness2)" d="M1.7,2 3.4,1 3.4,1.16 1.7,2.16 z" />
-        </g>
-    </g>
-    <g transform="translate(28.90 17.00)">
-    
-        <g transform="translate(-0.00 6.00)">
-          <title>2026-10-14: 0</title>
-          <path fill="#ebedf0" d="M1.7,2 0,1 1.7,0 3.4,1 z" />
-          <path fill="#ebedf0" filter="url(#isoBrightness1)" d="M0,1 1.7,2 1.7,2.00 0,1.00 z" />
-          <path fill="#ebedf0" filter="url(#isoBrightness2)" d="M1.7,2 3.4,1 3.4,1.00 1.7,2.00 z" />
-        </g>
-    
-        <g transform="translate(-1.70 5.75)">
-          <title>2026-10-15: 16</title>
-          <path fill="#9be9a8" d="M1.7,2 0,1 1.7,0 3.4,1 z" />
-          <path fill="#9be9a8" filter="url(#isoBrightness1)" d="M0,1 1.7,2 1.7,3.25 0,2.25 z" />
-          <path fill="#9be9a8" filter="url(#isoBrightness2)" d="M1.7,2 3.4,1 3.4,2.25 1.7,3.25 z" />
-        </g>
-    
-        <g transform="translate(-3.40 8.00)">
-          <title>2026-10-16: 0</title>
-          <path fill="#ebedf0" d="M1.7,2 0,1 1.7,0 3.4,1 z" />
-          <path fill="#ebedf0" filter="url(#isoBrightness1)" d="M0,1 1.7,2 1.7,2.00 0,1.00 z" />
-          <path fill="#ebedf0" filter="url(#isoBrightness2)" d="M1.7,2 3.4,1 3.4,1.00 1.7,2.00 z" />
-        </g>
-    
-        <g transform="translate(-5.10 9.00)">
-          <title>2026-10-17: 0</title>
-          <path fill="#ebedf0" d="M1.7,2 0,1 1.7,0 3.4,1 z" />
-          <path fill="#ebedf0" filter="url(#isoBrightness1)" d="M0,1 1.7,2 1.7,2.00 0,1.00 z" />
-          <path fill="#ebedf0" filter="url(#isoBrightness2)" d="M1.7,2 3.4,1 3.4,1.00 1.7,2.00 z" />
-        </g>
-    
-        <g transform="translate(-6.80 4.00)">
-          <title>2026-10-18: 77</title>
-          <path fill="#216e39" d="M1.7,2 0,1 1.7,0 3.4,1 z" />
-          <path fill="#216e39" filter="url(#isoBrightness1)" d="M0,1 1.7,2 1.7,8.00 0,7.00 z" />
-          <path fill="#216e39" filter="url(#isoBrightness2)" d="M1.7,2 3.4,1 3.4,7.00 1.7,8.00 z" />
-        </g>
-    
-        <g transform="translate(-8.50 6.79)">
-          <title>2026-10-19: 54</title>
-          <path fill="#30a14e" d="M1.7,2 0,1 1.7,0 3.4,1 z" />
-          <path fill="#30a14e" filter="url(#isoBrightness1)" d="M0,1 1.7,2 1.7,6.21 0,5.21 z" />
-          <path fill="#30a14e" filter="url(#isoBrightness2)" d="M1.7,2 3.4,1 3.4,5.21 1.7,6.21 z" />
-        </g>
-    
-        <g transform="translate(-10.20 11.14)">
-          <title>2026-10-20: 11</title>
-          <path fill="#9be9a8" d="M1.7,2 0,1 1.7,0 3.4,1 z" />
-          <path fill="#9be9a8" filter="url(#isoBrightness1)" d="M0,1 1.7,2 1.7,2.86 0,1.86 z" />
-          <path fill="#9be9a8" filter="url(#isoBrightness2)" d="M1.7,2 3.4,1 3.4,1.86 1.7,2.86 z" />
-        </g>
-    </g>
-    <g transform="translate(30.60 18.00)">
-    
-        <g transform="translate(-0.00 6.00)">
-          <title>2026-10-21: 0</title>
-          <path fill="#ebedf0" d="M1.7,2 0,1 1.7,0 3.4,1 z" />
-          <path fill="#ebedf0" filter="url(#isoBrightness1)" d="M0,1 1.7,2 1.7,2.00 0,1.00 z" />
-          <path fill="#ebedf0" filter="url(#isoBrightness2)" d="M1.7,2 3.4,1 3.4,1.00 1.7,2.00 z" />
-        </g>
-    
-        <g transform="translate(-1.70 7.00)">
-          <title>2026-10-22: 0</title>
-          <path fill="#ebedf0" d="M1.7,2 0,1 1.7,0 3.4,1 z" />
-          <path fill="#ebedf0" filter="url(#isoBrightness1)" d="M0,1 1.7,2 1.7,2.00 0,1.00 z" />
-          <path fill="#ebedf0" filter="url(#isoBrightness2)" d="M1.7,2 3.4,1 3.4,1.00 1.7,2.00 z" />
-        </g>
-    
-        <g transform="translate(-3.40 7.45)">
-          <title>2026-10-23: 7</title>
-          <path fill="#9be9a8" d="M1.7,2 0,1 1.7,0 3.4,1 z" />
-          <path fill="#9be9a8" filter="url(#isoBrightness1)" d="M0,1 1.7,2 1.7,2.55 0,1.55 z" />
-          <path fill="#9be9a8" filter="url(#isoBrightness2)" d="M1.7,2 3.4,1 3.4,1.55 1.7,2.55 z" />
-        </g>
-    
-        <g transform="translate(-5.10 9.00)">
-          <title>2026-10-24: 0</title>
-          <path fill="#ebedf0" d="M1.7,2 0,1 1.7,0 3.4,1 z" />
-          <path fill="#ebedf0" filter="url(#isoBrightness1)" d="M0,1 1.7,2 1.7,2.00 0,1.00 z" />
-          <path fill="#ebedf0" filter="url(#isoBrightness2)" d="M1.7,2 3.4,1 3.4,1.00 1.7,2.00 z" />
-        </g>
-    
-        <g transform="translate(-6.80 7.82)">
-          <title>2026-10-25: 28</title>
-          <path fill="#40c463" d="M1.7,2 0,1 1.7,0 3.4,1 z" />
-          <path fill="#40c463" filter="url(#isoBrightness1)" d="M0,1 1.7,2 1.7,4.18 0,3.18 z" />
-          <path fill="#40c463" filter="url(#isoBrightness2)" d="M1.7,2 3.4,1 3.4,3.18 1.7,4.18 z" />
-        </g>
-    
-        <g transform="translate(-8.50 9.05)">
-          <title>2026-10-26: 25</title>
-          <path fill="#40c463" d="M1.7,2 0,1 1.7,0 3.4,1 z" />
-          <path fill="#40c463" filter="url(#isoBrightness1)" d="M0,1 1.7,2 1.7,3.95 0,2.95 z" />
-          <path fill="#40c463" filter="url(#isoBrightness2)" d="M1.7,2 3.4,1 3.4,2.95 1.7,3.95 z" />
-        </g>
-    
-        <g transform="translate(-10.20 11.61)">
-          <title>2026-10-27: 5</title>
-          <path fill="#9be9a8" d="M1.7,2 0,1 1.7,0 3.4,1 z" />
-          <path fill="#9be9a8" filter="url(#isoBrightness1)" d="M0,1 1.7,2 1.7,2.39 0,1.39 z" />
-          <path fill="#9be9a8" filter="url(#isoBrightness2)" d="M1.7,2 3.4,1 3.4,1.39 1.7,2.39 z" />
-        </g>
-    </g>
-    <g transform="translate(32.30 19.00)">
-    
-        <g transform="translate(-0.00 6.00)">
-          <title>2026-10-28: 0</title>
-          <path fill="#ebedf0" d="M1.7,2 0,1 1.7,0 3.4,1 z" />
-          <path fill="#ebedf0" filter="url(#isoBrightness1)" d="M0,1 1.7,2 1.7,2.00 0,1.00 z" />
-          <path fill="#ebedf0" filter="url(#isoBrightness2)" d="M1.7,2 3.4,1 3.4,1.00 1.7,2.00 z" />
-        </g>
-    
-        <g transform="translate(-1.70 6.45)">
-          <title>2026-10-29: 7</title>
-          <path fill="#9be9a8" d="M1.7,2 0,1 1.7,0 3.4,1 z" />
-          <path fill="#9be9a8" filter="url(#isoBrightness1)" d="M0,1 1.7,2 1.7,2.55 0,1.55 z" />
-          <path fill="#9be9a8" filter="url(#isoBrightness2)" d="M1.7,2 3.4,1 3.4,1.55 1.7,2.55 z" />
-        </g>
-    
-        <g transform="translate(-3.40 8.00)">
-          <title>2026-10-30: 0</title>
-          <path fill="#ebedf0" d="M1.7,2 0,1 1.7,0 3.4,1 z" />
-          <path fill="#ebedf0" filter="url(#isoBrightness1)" d="M0,1 1.7,2 1.7,2.00 0,1.00 z" />
-          <path fill="#ebedf0" filter="url(#isoBrightness2)" d="M1.7,2 3.4,1 3.4,1.00 1.7,2.00 z" />
-        </g>
-    
-        <g transform="translate(-5.10 9.00)">
-          <title>2026-10-31: 0</title>
-          <path fill="#ebedf0" d="M1.7,2 0,1 1.7,0 3.4,1 z" />
-          <path fill="#ebedf0" filter="url(#isoBrightness1)" d="M0,1 1.7,2 1.7,2.00 0,1.00 z" />
-          <path fill="#ebedf0" filter="url(#isoBrightness2)" d="M1.7,2 3.4,1 3.4,1.00 1.7,2.00 z" />
-        </g>
-    
-        <g transform="translate(-6.80 9.22)">
-          <title>2026-11-01: 10</title>
-          <path fill="#9be9a8" d="M1.7,2 0,1 1.7,0 3.4,1 z" />
-          <path fill="#9be9a8" filter="url(#isoBrightness1)" d="M0,1 1.7,2 1.7,2.78 0,1.78 z" />
-          <path fill="#9be9a8" filter="url(#isoBrightness2)" d="M1.7,2 3.4,1 3.4,1.78 1.7,2.78 z" />
-        </g>
-    
-        <g transform="translate(-8.50 11.00)">
-          <title>2026-11-02: 0</title>
-          <path fill="#ebedf0" d="M1.7,2 0,1 1.7,0 3.4,1 z" />
-          <path fill="#ebedf0" filter="url(#isoBrightness1)" d="M0,1 1.7,2 1.7,2.00 0,1.00 z" />
-          <path fill="#ebedf0" filter="url(#isoBrightness2)" d="M1.7,2 3.4,1 3.4,1.00 1.7,2.00 z" />
-        </g>
-    
-        <g transform="translate(-10.20 11.84)">
-          <title>2026-11-03: 2</title>
-          <path fill="#9be9a8" d="M1.7,2 0,1 1.7,0 3.4,1 z" />
-          <path fill="#9be9a8" filter="url(#isoBrightness1)" d="M0,1 1.7,2 1.7,2.16 0,1.16 z" />
-          <path fill="#9be9a8" filter="url(#isoBrightness2)" d="M1.7,2 3.4,1 3.4,1.16 1.7,2.16 z" />
-        </g>
-    </g>
-    <g transform="translate(34.00 20.00)">
-    
-        <g transform="translate(-0.00 4.13)">
-          <title>2026-11-04: 24</title>
-          <path fill="#40c463" d="M1.7,2 0,1 1.7,0 3.4,1 z" />
-          <path fill="#40c463" filter="url(#isoBrightness1)" d="M0,1 1.7,2 1.7,3.87 0,2.87 z" />
-          <path fill="#40c463" filter="url(#isoBrightness2)" d="M1.7,2 3.4,1 3.4,2.87 1.7,3.87 z" />
-        </g>
-    
-        <g transform="translate(-1.70 7.00)">
-          <title>2026-11-05: 0</title>
-          <path fill="#ebedf0" d="M1.7,2 0,1 1.7,0 3.4,1 z" />
-          <path fill="#ebedf0" filter="url(#isoBrightness1)" d="M0,1 1.7,2 1.7,2.00 0,1.00 z" />
-          <path fill="#ebedf0" filter="url(#isoBrightness2)" d="M1.7,2 3.4,1 3.4,1.00 1.7,2.00 z" />
-        </g>
-    
-        <g transform="translate(-3.40 7.69)">
-          <title>2026-11-06: 4</title>
-          <path fill="#9be9a8" d="M1.7,2 0,1 1.7,0 3.4,1 z" />
-          <path fill="#9be9a8" filter="url(#isoBrightness1)" d="M0,1 1.7,2 1.7,2.31 0,1.31 z" />
-          <path fill="#9be9a8" filter="url(#isoBrightness2)" d="M1.7,2 3.4,1 3.4,1.31 1.7,2.31 z" />
-        </g>
-    
-        <g transform="translate(-5.10 8.92)">
-          <title>2026-11-07: 1</title>
-          <path fill="#9be9a8" d="M1.7,2 0,1 1.7,0 3.4,1 z" />
-          <path fill="#9be9a8" filter="url(#isoBrightness1)" d="M0,1 1.7,2 1.7,2.08 0,1.08 z" />
-          <path fill="#9be9a8" filter="url(#isoBrightness2)" d="M1.7,2 3.4,1 3.4,1.08 1.7,2.08 z" />
-        </g>
-    
-        <g transform="translate(-6.80 8.99)">
-          <title>2026-11-08: 13</title>
-          <path fill="#9be9a8" d="M1.7,2 0,1 1.7,0 3.4,1 z" />
-          <path fill="#9be9a8" filter="url(#isoBrightness1)" d="M0,1 1.7,2 1.7,3.01 0,2.01 z" />
-          <path fill="#9be9a8" filter="url(#isoBrightness2)" d="M1.7,2 3.4,1 3.4,2.01 1.7,3.01 z" />
-        </g>
-    
-        <g transform="translate(-8.50 11.00)">
-          <title>2026-11-09: 0</title>
-          <path fill="#ebedf0" d="M1.7,2 0,1 1.7,0 3.4,1 z" />
-          <path fill="#ebedf0" filter="url(#isoBrightness1)" d="M0,1 1.7,2 1.7,2.00 0,1.00 z" />
-          <path fill="#ebedf0" filter="url(#isoBrightness2)" d="M1.7,2 3.4,1 3.4,1.00 1.7,2.00 z" />
-        </g>
-    
-        <g transform="translate(-10.20 11.45)">
-          <title>2026-11-10: 7</title>
-          <path fill="#9be9a8" d="M1.7,2 0,1 1.7,0 3.4,1 z" />
-          <path fill="#9be9a8" filter="url(#isoBrightness1)" d="M0,1 1.7,2 1.7,2.55 0,1.55 z" />
-          <path fill="#9be9a8" filter="url(#isoBrightness2)" d="M1.7,2 3.4,1 3.4,1.55 1.7,2.55 z" />
-        </g>
-    </g>
-    <g transform="translate(35.70 21.00)">
-    
-        <g transform="translate(-0.00 6.00)">
-          <title>2026-11-11: 0</title>
-          <path fill="#ebedf0" d="M1.7,2 0,1 1.7,0 3.4,1 z" />
-          <path fill="#ebedf0" filter="url(#isoBrightness1)" d="M0,1 1.7,2 1.7,2.00 0,1.00 z" />
-          <path fill="#ebedf0" filter="url(#isoBrightness2)" d="M1.7,2 3.4,1 3.4,1.00 1.7,2.00 z" />
-        </g>
-    
-        <g transform="translate(-1.70 7.00)">
-          <title>2026-11-12: 0</title>
-          <path fill="#ebedf0" d="M1.7,2 0,1 1.7,0 3.4,1 z" />
-          <path fill="#ebedf0" filter="url(#isoBrightness1)" d="M0,1 1.7,2 1.7,2.00 0,1.00 z" />
-          <path fill="#ebedf0" filter="url(#isoBrightness2)" d="M1.7,2 3.4,1 3.4,1.00 1.7,2.00 z" />
-        </g>
-    
-        <g transform="translate(-3.40 7.84)">
-          <title>2026-11-13: 2</title>
-          <path fill="#9be9a8" d="M1.7,2 0,1 1.7,0 3.4,1 z" />
-          <path fill="#9be9a8" filter="url(#isoBrightness1)" d="M0,1 1.7,2 1.7,2.16 0,1.16 z" />
-          <path fill="#9be9a8" filter="url(#isoBrightness2)" d="M1.7,2 3.4,1 3.4,1.16 1.7,2.16 z" />
-        </g>
-    
-        <g transform="translate(-5.10 9.00)">
-          <title>2026-11-14: 0</title>
-          <path fill="#ebedf0" d="M1.7,2 0,1 1.7,0 3.4,1 z" />
-          <path fill="#ebedf0" filter="url(#isoBrightness1)" d="M0,1 1.7,2 1.7,2.00 0,1.00 z" />
-          <path fill="#ebedf0" filter="url(#isoBrightness2)" d="M1.7,2 3.4,1 3.4,1.00 1.7,2.00 z" />
-        </g>
-    
-        <g transform="translate(-6.80 10.00)">
-          <title>2026-11-15: 0</title>
-          <path fill="#ebedf0" d="M1.7,2 0,1 1.7,0 3.4,1 z" />
-          <path fill="#ebedf0" filter="url(#isoBrightness1)" d="M0,1 1.7,2 1.7,2.00 0,1.00 z" />
-          <path fill="#ebedf0" filter="url(#isoBrightness2)" d="M1.7,2 3.4,1 3.4,1.00 1.7,2.00 z" />
-        </g>
-    
-        <g transform="translate(-8.50 11.00)">
-          <title>2026-11-16: 0</title>
-          <path fill="#ebedf0" d="M1.7,2 0,1 1.7,0 3.4,1 z" />
-          <path fill="#ebedf0" filter="url(#isoBrightness1)" d="M0,1 1.7,2 1.7,2.00 0,1.00 z" />
-          <path fill="#ebedf0" filter="url(#isoBrightness2)" d="M1.7,2 3.4,1 3.4,1.00 1.7,2.00 z" />
-        </g>
-    
-        <g transform="translate(-10.20 12.00)">
-          <title>2026-11-17: 0</title>
-          <path fill="#ebedf0" d="M1.7,2 0,1 1.7,0 3.4,1 z" />
-          <path fill="#ebedf0" filter="url(#isoBrightness1)" d="M0,1 1.7,2 1.7,2.00 0,1.00 z" />
-          <path fill="#ebedf0" filter="url(#isoBrightness2)" d="M1.7,2 3.4,1 3.4,1.00 1.7,2.00 z" />
-        </g>
-    </g>
-    <g transform="translate(37.40 22.00)">
-    
-        <g transform="translate(-0.00 6.00)">
-          <title>2026-11-18: 0</title>
-          <path fill="#ebedf0" d="M1.7,2 0,1 1.7,0 3.4,1 z" />
-          <path fill="#ebedf0" filter="url(#isoBrightness1)" d="M0,1 1.7,2 1.7,2.00 0,1.00 z" />
-          <path fill="#ebedf0" filter="url(#isoBrightness2)" d="M1.7,2 3.4,1 3.4,1.00 1.7,2.00 z" />
-        </g>
-    
-        <g transform="translate(-1.70 7.00)">
-          <title>2026-11-19: 0</title>
-          <path fill="#ebedf0" d="M1.7,2 0,1 1.7,0 3.4,1 z" />
-          <path fill="#ebedf0" filter="url(#isoBrightness1)" d="M0,1 1.7,2 1.7,2.00 0,1.00 z" />
-          <path fill="#ebedf0" filter="url(#isoBrightness2)" d="M1.7,2 3.4,1 3.4,1.00 1.7,2.00 z" />
-        </g>
-    
-        <g transform="translate(-3.40 7.30)">
-          <title>2026-11-20: 9</title>
-          <path fill="#9be9a8" d="M1.7,2 0,1 1.7,0 3.4,1 z" />
-          <path fill="#9be9a8" filter="url(#isoBrightness1)" d="M0,1 1.7,2 1.7,2.70 0,1.70 z" />
-          <path fill="#9be9a8" filter="url(#isoBrightness2)" d="M1.7,2 3.4,1 3.4,1.70 1.7,2.70 z" />
-        </g>
-    
-        <g transform="translate(-5.10 9.00)">
-          <title>2026-11-21: 0</title>
-          <path fill="#ebedf0" d="M1.7,2 0,1 1.7,0 3.4,1 z" />
-          <path fill="#ebedf0" filter="url(#isoBrightness1)" d="M0,1 1.7,2 1.7,2.00 0,1.00 z" />
-          <path fill="#ebedf0" filter="url(#isoBrightness2)" d="M1.7,2 3.4,1 3.4,1.00 1.7,2.00 z" />
-        </g>
-    
-        <g transform="translate(-6.80 9.69)">
-          <title>2026-11-22: 4</title>
-          <path fill="#9be9a8" d="M1.7,2 0,1 1.7,0 3.4,1 z" />
-          <path fill="#9be9a8" filter="url(#isoBrightness1)" d="M0,1 1.7,2 1.7,2.31 0,1.31 z" />
-          <path fill="#9be9a8" filter="url(#isoBrightness2)" d="M1.7,2 3.4,1 3.4,1.31 1.7,2.31 z" />
-        </g>
-    
-        <g transform="translate(-8.50 10.92)">
-          <title>2026-11-23: 1</title>
-          <path fill="#9be9a8" d="M1.7,2 0,1 1.7,0 3.4,1 z" />
-          <path fill="#9be9a8" filter="url(#isoBrightness1)" d="M0,1 1.7,2 1.7,2.08 0,1.08 z" />
-          <path fill="#9be9a8" filter="url(#isoBrightness2)" d="M1.7,2 3.4,1 3.4,1.08 1.7,2.08 z" />
-        </g>
-    
-        <g transform="translate(-10.20 10.99)">
-          <title>2026-11-24: 13</title>
-          <path fill="#9be9a8" d="M1.7,2 0,1 1.7,0 3.4,1 z" />
-          <path fill="#9be9a8" filter="url(#isoBrightness1)" d="M0,1 1.7,2 1.7,3.01 0,2.01 z" />
-          <path fill="#9be9a8" filter="url(#isoBrightness2)" d="M1.7,2 3.4,1 3.4,2.01 1.7,3.01 z" />
-        </g>
-    </g>
-    <g transform="translate(39.10 23.00)">
-    
-        <g transform="translate(-0.00 5.14)">
-          <title>2026-11-25: 11</title>
-          <path fill="#9be9a8" d="M1.7,2 0,1 1.7,0 3.4,1 z" />
-          <path fill="#9be9a8" filter="url(#isoBrightness1)" d="M0,1 1.7,2 1.7,2.86 0,1.86 z" />
-          <path fill="#9be9a8" filter="url(#isoBrightness2)" d="M1.7,2 3.4,1 3.4,1.86 1.7,2.86 z" />
-        </g>
-    
-        <g transform="translate(-1.70 6.69)">
-          <title>2026-11-26: 4</title>
-          <path fill="#9be9a8" d="M1.7,2 0,1 1.7,0 3.4,1 z" />
-          <path fill="#9be9a8" filter="url(#isoBrightness1)" d="M0,1 1.7,2 1.7,2.31 0,1.31 z" />
-          <path fill="#9be9a8" filter="url(#isoBrightness2)" d="M1.7,2 3.4,1 3.4,1.31 1.7,2.31 z" />
-        </g>
-    
-        <g transform="translate(-3.40 7.77)">
-          <title>2026-11-27: 3</title>
-          <path fill="#9be9a8" d="M1.7,2 0,1 1.7,0 3.4,1 z" />
-          <path fill="#9be9a8" filter="url(#isoBrightness1)" d="M0,1 1.7,2 1.7,2.23 0,1.23 z" />
-          <path fill="#9be9a8" filter="url(#isoBrightness2)" d="M1.7,2 3.4,1 3.4,1.23 1.7,2.23 z" />
-        </g>
-    
-        <g transform="translate(-5.10 8.38)">
-          <title>2026-11-28: 8</title>
-          <path fill="#9be9a8" d="M1.7,2 0,1 1.7,0 3.4,1 z" />
-          <path fill="#9be9a8" filter="url(#isoBrightness1)" d="M0,1 1.7,2 1.7,2.62 0,1.62 z" />
-          <path fill="#9be9a8" filter="url(#isoBrightness2)" d="M1.7,2 3.4,1 3.4,1.62 1.7,2.62 z" />
-        </g>
-    
-        <g transform="translate(-6.80 8.99)">
-          <title>2026-11-29: 13</title>
-          <path fill="#9be9a8" d="M1.7,2 0,1 1.7,0 3.4,1 z" />
-          <path fill="#9be9a8" filter="url(#isoBrightness1)" d="M0,1 1.7,2 1.7,3.01 0,2.01 z" />
-          <path fill="#9be9a8" filter="url(#isoBrightness2)" d="M1.7,2 3.4,1 3.4,2.01 1.7,3.01 z" />
-        </g>
-    
-        <g transform="translate(-8.50 9.21)">
-          <title>2026-11-30: 23</title>
-          <path fill="#40c463" d="M1.7,2 0,1 1.7,0 3.4,1 z" />
-          <path fill="#40c463" filter="url(#isoBrightness1)" d="M0,1 1.7,2 1.7,3.79 0,2.79 z" />
-          <path fill="#40c463" filter="url(#isoBrightness2)" d="M1.7,2 3.4,1 3.4,2.79 1.7,3.79 z" />
-        </g>
-    
-        <g transform="translate(-10.20 11.53)">
-          <title>2026-12-01: 6</title>
-          <path fill="#9be9a8" d="M1.7,2 0,1 1.7,0 3.4,1 z" />
-          <path fill="#9be9a8" filter="url(#isoBrightness1)" d="M0,1 1.7,2 1.7,2.47 0,1.47 z" />
-          <path fill="#9be9a8" filter="url(#isoBrightness2)" d="M1.7,2 3.4,1 3.4,1.47 1.7,2.47 z" />
-        </g>
-    </g>
-    <g transform="translate(40.80 24.00)">
-    
-        <g transform="translate(-0.00 5.45)">
-          <title>2026-12-02: 7</title>
-          <path fill="#9be9a8" d="M1.7,2 0,1 1.7,0 3.4,1 z" />
-          <path fill="#9be9a8" filter="url(#isoBrightness1)" d="M0,1 1.7,2 1.7,2.55 0,1.55 z" />
-          <path fill="#9be9a8" filter="url(#isoBrightness2)" d="M1.7,2 3.4,1 3.4,1.55 1.7,2.55 z" />
-        </g>
-    
-        <g transform="translate(-1.70 6.38)">
-          <title>2026-12-03: 8</title>
-          <path fill="#9be9a8" d="M1.7,2 0,1 1.7,0 3.4,1 z" />
-          <path fill="#9be9a8" filter="url(#isoBrightness1)" d="M0,1 1.7,2 1.7,2.62 0,1.62 z" />
-          <path fill="#9be9a8" filter="url(#isoBrightness2)" d="M1.7,2 3.4,1 3.4,1.62 1.7,2.62 z" />
-        </g>
-    
-        <g transform="translate(-3.40 8.00)">
-          <title>2026-12-04: 0</title>
-          <path fill="#ebedf0" d="M1.7,2 0,1 1.7,0 3.4,1 z" />
-          <path fill="#ebedf0" filter="url(#isoBrightness1)" d="M0,1 1.7,2 1.7,2.00 0,1.00 z" />
-          <path fill="#ebedf0" filter="url(#isoBrightness2)" d="M1.7,2 3.4,1 3.4,1.00 1.7,2.00 z" />
-        </g>
-    
-        <g transform="translate(-5.10 9.00)">
-          <title>2026-12-05: 0</title>
-          <path fill="#ebedf0" d="M1.7,2 0,1 1.7,0 3.4,1 z" />
-          <path fill="#ebedf0" filter="url(#isoBrightness1)" d="M0,1 1.7,2 1.7,2.00 0,1.00 z" />
-          <path fill="#ebedf0" filter="url(#isoBrightness2)" d="M1.7,2 3.4,1 3.4,1.00 1.7,2.00 z" />
-        </g>
-    
-        <g transform="translate(-6.80 10.00)">
-          <title>2026-12-06: 0</title>
-          <path fill="#ebedf0" d="M1.7,2 0,1 1.7,0 3.4,1 z" />
-          <path fill="#ebedf0" filter="url(#isoBrightness1)" d="M0,1 1.7,2 1.7,2.00 0,1.00 z" />
-          <path fill="#ebedf0" filter="url(#isoBrightness2)" d="M1.7,2 3.4,1 3.4,1.00 1.7,2.00 z" />
-        </g>
-    
-        <g transform="translate(-8.50 9.83)">
-          <title>2026-12-07: 15</title>
-          <path fill="#9be9a8" d="M1.7,2 0,1 1.7,0 3.4,1 z" />
-          <path fill="#9be9a8" filter="url(#isoBrightness1)" d="M0,1 1.7,2 1.7,3.17 0,2.17 z" />
-          <path fill="#9be9a8" filter="url(#isoBrightness2)" d="M1.7,2 3.4,1 3.4,2.17 1.7,3.17 z" />
-        </g>
-    
-        <g transform="translate(-10.20 10.52)">
-          <title>2026-12-08: 19</title>
-          <path fill="#9be9a8" d="M1.7,2 0,1 1.7,0 3.4,1 z" />
-          <path fill="#9be9a8" filter="url(#isoBrightness1)" d="M0,1 1.7,2 1.7,3.48 0,2.48 z" />
-          <path fill="#9be9a8" filter="url(#isoBrightness2)" d="M1.7,2 3.4,1 3.4,2.48 1.7,3.48 z" />
-        </g>
-    </g>
-    <g transform="translate(42.50 25.00)">
-    
-        <g transform="translate(-0.00 4.68)">
-          <title>2026-12-09: 17</title>
-          <path fill="#9be9a8" d="M1.7,2 0,1 1.7,0 3.4,1 z" />
-          <path fill="#9be9a8" filter="url(#isoBrightness1)" d="M0,1 1.7,2 1.7,3.32 0,2.32 z" />
-          <path fill="#9be9a8" filter="url(#isoBrightness2)" d="M1.7,2 3.4,1 3.4,2.32 1.7,3.32 z" />
-        </g>
-    
-        <g transform="translate(-1.70 5.75)">
-          <title>2026-12-10: 16</title>
-          <path fill="#9be9a8" d="M1.7,2 0,1 1.7,0 3.4,1 z" />
-          <path fill="#9be9a8" filter="url(#isoBrightness1)" d="M0,1 1.7,2 1.7,3.25 0,2.25 z" />
-          <path fill="#9be9a8" filter="url(#isoBrightness2)" d="M1.7,2 3.4,1 3.4,2.25 1.7,3.25 z" />
-        </g>
-    
-        <g transform="translate(-3.40 8.00)">
-          <title>2026-12-11: 0</title>
-          <path fill="#ebedf0" d="M1.7,2 0,1 1.7,0 3.4,1 z" />
-          <path fill="#ebedf0" filter="url(#isoBrightness1)" d="M0,1 1.7,2 1.7,2.00 0,1.00 z" />
-          <path fill="#ebedf0" filter="url(#isoBrightness2)" d="M1.7,2 3.4,1 3.4,1.00 1.7,2.00 z" />
-        </g>
-    
-        <g transform="translate(-5.10 9.00)">
-          <title>2026-12-12: 0</title>
-          <path fill="#ebedf0" d="M1.7,2 0,1 1.7,0 3.4,1 z" />
-          <path fill="#ebedf0" filter="url(#isoBrightness1)" d="M0,1 1.7,2 1.7,2.00 0,1.00 z" />
-          <path fill="#ebedf0" filter="url(#isoBrightness2)" d="M1.7,2 3.4,1 3.4,1.00 1.7,2.00 z" />
-        </g>
-    
-        <g transform="translate(-6.80 10.00)">
-          <title>2026-12-13: 0</title>
-          <path fill="#ebedf0" d="M1.7,2 0,1 1.7,0 3.4,1 z" />
-          <path fill="#ebedf0" filter="url(#isoBrightness1)" d="M0,1 1.7,2 1.7,2.00 0,1.00 z" />
-          <path fill="#ebedf0" filter="url(#isoBrightness2)" d="M1.7,2 3.4,1 3.4,1.00 1.7,2.00 z" />
-        </g>
-    
-        <g transform="translate(-8.50 11.00)">
-          <title>2026-12-14: 0</title>
-          <path fill="#ebedf0" d="M1.7,2 0,1 1.7,0 3.4,1 z" />
-          <path fill="#ebedf0" filter="url(#isoBrightness1)" d="M0,1 1.7,2 1.7,2.00 0,1.00 z" />
-          <path fill="#ebedf0" filter="url(#isoBrightness2)" d="M1.7,2 3.4,1 3.4,1.00 1.7,2.00 z" />
-        </g>
-    
-        <g transform="translate(-10.20 12.00)">
-          <title>2026-12-15: 0</title>
-          <path fill="#ebedf0" d="M1.7,2 0,1 1.7,0 3.4,1 z" />
-          <path fill="#ebedf0" filter="url(#isoBrightness1)" d="M0,1 1.7,2 1.7,2.00 0,1.00 z" />
-          <path fill="#ebedf0" filter="url(#isoBrightness2)" d="M1.7,2 3.4,1 3.4,1.00 1.7,2.00 z" />
-        </g>
-    </g>
-    </g>
-  <text x="50" y="404" class="muted">last 182 days · last 7 days: 33</text>
-
-  <text x="574" y="58" class="eyebrow">most commits this year</text>
-  <text x="574" y="108" class="repo">setareh</text>
-    <rect x="574" y="118" width="360" height="10" rx="5" fill="#1F2937"/>
-    <rect x="574" y="118" width="360" height="10" rx="5" fill="#67b8de"/>
-    <text x="960" y="126" class="count">171</text>
-    <text x="574" y="150" class="repo">Mr-Mainspring</text>
-    <rect x="574" y="160" width="360" height="10" rx="5" fill="#1F2937"/>
-    <rect x="574" y="160" width="271" height="10" rx="5" fill="#3178c6"/>
-    <text x="960" y="168" class="count">129</text>
-    <text x="574" y="192" class="repo">EstherOS</text>
-    <rect x="574" y="202" width="360" height="10" rx="5" fill="#1F2937"/>
-    <rect x="574" y="202" width="258" height="10" rx="5" fill="#3178c6"/>
-    <text x="960" y="210" class="count">123</text>
-    <text x="574" y="234" class="repo">x402Warden-Solana</text>
-    <rect x="574" y="244" width="360" height="10" rx="5" fill="#1F2937"/>
-    <rect x="574" y="244" width="183" height="10" rx="5" fill="#3178c6"/>
-    <text x="960" y="252" class="count">87</text>
-    <text x="574" y="276" class="repo">quiet-till</text>
-    <rect x="574" y="286" width="360" height="10" rx="5" fill="#1F2937"/>
-    <rect x="574" y="286" width="183" height="10" rx="5" fill="#f1e05a"/>
-    <text x="960" y="294" class="count">87</text>
-
-  <rect x="574" y="318" width="552" height="46" rx="23" fill="#0B1116" fill-opacity="0.7" stroke="#F7E6B1" stroke-opacity="0.16"/>
-  <text x="604" y="348" class="copy">last push: Micoh18 · 13 Dec</text>
-  <text x="574" y="394" class="muted">streak: 0d · best: 27d · daily max: 87 · avg: ~3.46</text>
-  <text x="574" y="418" class="muted">contributed to 16 public/visible repositories</text>
+  <path d="M632 334H1144" stroke="#F3EAD7" stroke-opacity="0.1"/>
+  <text x="632" y="378" font-family="ui-serif, Georgia, 'Times New Roman', serif" font-size="30" font-weight="600" fill="#F3EAD7" text-anchor="start">1d</text><text x="632" y="402" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" font-weight="500" fill="#8E9A96" text-anchor="start">streak now</text>
+  <text x="760" y="378" font-family="ui-serif, Georgia, 'Times New Roman', serif" font-size="30" font-weight="600" fill="#F3EAD7" text-anchor="start">27d</text><text x="760" y="402" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" font-weight="500" fill="#8E9A96" text-anchor="start">best streak</text>
+  <text x="888" y="378" font-family="ui-serif, Georgia, 'Times New Roman', serif" font-size="30" font-weight="600" fill="#F3EAD7" text-anchor="start">87</text><text x="888" y="402" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" font-weight="500" fill="#8E9A96" text-anchor="start">busiest day</text>
+  <text x="1016" y="378" font-family="ui-serif, Georgia, 'Times New Roman', serif" font-size="30" font-weight="600" fill="#F3EAD7" text-anchor="start">41</text><text x="1016" y="402" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" font-weight="500" fill="#8E9A96" text-anchor="start">repos touched</text>
 </svg>
