@@ -20,7 +20,7 @@
   <text x="424" y="134" font-family="ui-serif, Georgia, 'Times New Roman', serif" font-size="54" font-weight="600" fill="#F3EAD7" text-anchor="start">180</text><text x="424" y="162" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13" font-weight="500" fill="#8E9A96" text-anchor="start">last 30 days</text>
 
   <text x="56" y="214" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13" font-weight="600" fill="#8E9A96" text-anchor="start" letter-spacing="2.4">LAST 26 WEEKS</text>
-  <text x="524" y="214" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13" font-weight="600" fill="#F4B860" text-anchor="end">7 days · 36</text>
+  <text x="524" y="214" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13" font-weight="600" fill="#F4B860" text-anchor="end">7 days · 19</text>
   <text x="92" y="236" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" font-weight="500" fill="#8E9A96" text-anchor="start">jul</text>
   <text x="164" y="236" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" font-weight="500" fill="#8E9A96" text-anchor="start">aug</text>
   <text x="254" y="236" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" font-weight="500" fill="#8E9A96" text-anchor="start">sep</text>
@@ -43,7 +43,7 @@
   <rect x="74" y="354" width="15" height="15" rx="4" fill="#17211D"><title>2026-07-04: 0</title></rect>
   <rect x="92" y="246" width="15" height="15" rx="4" fill="#17211D"><title>2026-07-05: 0</title></rect>
   <rect x="92" y="264" width="15" height="15" rx="4" fill="#4FB083"><title>2026-07-06: 8</title></rect>
-  <rect x="92" y="282" width="15" height="15" rx="4" fill="#A6EBC9"><title>2026-07-07: 13</title></rect>
+  <rect x="92" y="282" width="15" height="15" rx="4" fill="#4FB083"><title>2026-07-07: 13</title></rect>
   <rect x="92" y="300" width="15" height="15" rx="4" fill="#1E4D38"><title>2026-07-08: 2</title></rect>
   <rect x="92" y="318" width="15" height="15" rx="4" fill="#17211D"><title>2026-07-09: 0</title></rect>
   <rect x="92" y="336" width="15" height="15" rx="4" fill="#1E4D38"><title>2026-07-10: 1</title></rect>
@@ -132,12 +132,12 @@
   <rect x="308" y="318" width="15" height="15" rx="4" fill="#2C7A56"><title>2026-10-01: 6</title></rect>
   <rect x="308" y="336" width="15" height="15" rx="4" fill="#17211D"><title>2026-10-02: 0</title></rect>
   <rect x="308" y="354" width="15" height="15" rx="4" fill="#17211D"><title>2026-10-03: 0</title></rect>
-  <rect x="326" y="246" width="15" height="15" rx="4" fill="#2C7A56"><title>2026-10-04: 5</title></rect>
-  <rect x="326" y="264" width="15" height="15" rx="4" fill="#4FB083"><title>2026-10-05: 12</title></rect>
+  <rect x="326" y="246" width="15" height="15" rx="4" fill="#2C7A56"><title>2026-10-04: 4</title></rect>
+  <rect x="326" y="264" width="15" height="15" rx="4" fill="#4FB083"><title>2026-10-05: 13</title></rect>
   <rect x="326" y="282" width="15" height="15" rx="4" fill="#2C7A56"><title>2026-10-06: 6</title></rect>
   <rect x="326" y="300" width="15" height="15" rx="4" fill="#4FB083"><title>2026-10-07: 10</title></rect>
-  <rect x="326" y="318" width="15" height="15" rx="4" fill="#1E4D38"><title>2026-10-08: 1</title></rect>
-  <rect x="326" y="336" width="15" height="15" rx="4" fill="#17211D"><title>2026-10-09: 0</title></rect>
+  <rect x="326" y="318" width="15" height="15" rx="4" fill="#17211D"><title>2026-10-08: 0</title></rect>
+  <rect x="326" y="336" width="15" height="15" rx="4" fill="#1E4D38"><title>2026-10-09: 1</title></rect>
   <rect x="326" y="354" width="15" height="15" rx="4" fill="#A6EBC9"><title>2026-10-10: 26</title></rect>
   <rect x="344" y="246" width="15" height="15" rx="4" fill="#17211D"><title>2026-10-11: 0</title></rect>
   <rect x="344" y="264" width="15" height="15" rx="4" fill="#17211D"><title>2026-10-12: 0</title></rect>
@@ -167,7 +167,7 @@
   <rect x="398" y="318" width="15" height="15" rx="4" fill="#17211D"><title>2026-11-05: 0</title></rect>
   <rect x="398" y="336" width="15" height="15" rx="4" fill="#2C7A56"><title>2026-11-06: 4</title></rect>
   <rect x="398" y="354" width="15" height="15" rx="4" fill="#1E4D38"><title>2026-11-07: 1</title></rect>
-  <rect x="416" y="246" width="15" height="15" rx="4" fill="#A6EBC9"><title>2026-11-08: 13</title></rect>
+  <rect x="416" y="246" width="15" height="15" rx="4" fill="#4FB083"><title>2026-11-08: 13</title></rect>
   <rect x="416" y="264" width="15" height="15" rx="4" fill="#17211D"><title>2026-11-09: 0</title></rect>
   <rect x="416" y="282" width="15" height="15" rx="4" fill="#2C7A56"><title>2026-11-10: 7</title></rect>
   <rect x="416" y="300" width="15" height="15" rx="4" fill="#17211D"><title>2026-11-11: 0</title></rect>
@@ -183,12 +183,12 @@
   <rect x="434" y="354" width="15" height="15" rx="4" fill="#17211D"><title>2026-11-21: 0</title></rect>
   <rect x="452" y="246" width="15" height="15" rx="4" fill="#2C7A56"><title>2026-11-22: 4</title></rect>
   <rect x="452" y="264" width="15" height="15" rx="4" fill="#1E4D38"><title>2026-11-23: 1</title></rect>
-  <rect x="452" y="282" width="15" height="15" rx="4" fill="#A6EBC9"><title>2026-11-24: 13</title></rect>
+  <rect x="452" y="282" width="15" height="15" rx="4" fill="#4FB083"><title>2026-11-24: 13</title></rect>
   <rect x="452" y="300" width="15" height="15" rx="4" fill="#4FB083"><title>2026-11-25: 11</title></rect>
   <rect x="452" y="318" width="15" height="15" rx="4" fill="#2C7A56"><title>2026-11-26: 4</title></rect>
   <rect x="452" y="336" width="15" height="15" rx="4" fill="#1E4D38"><title>2026-11-27: 3</title></rect>
   <rect x="452" y="354" width="15" height="15" rx="4" fill="#4FB083"><title>2026-11-28: 8</title></rect>
-  <rect x="470" y="246" width="15" height="15" rx="4" fill="#A6EBC9"><title>2026-11-29: 13</title></rect>
+  <rect x="470" y="246" width="15" height="15" rx="4" fill="#4FB083"><title>2026-11-29: 13</title></rect>
   <rect x="470" y="264" width="15" height="15" rx="4" fill="#A6EBC9"><title>2026-11-30: 23</title></rect>
   <rect x="470" y="282" width="15" height="15" rx="4" fill="#2C7A56"><title>2026-12-01: 6</title></rect>
   <rect x="470" y="300" width="15" height="15" rx="4" fill="#2C7A56"><title>2026-12-02: 7</title></rect>
@@ -205,6 +205,7 @@
   <rect x="506" y="246" width="15" height="15" rx="4" fill="#17211D"><title>2026-12-13: 0</title></rect>
   <rect x="506" y="264" width="15" height="15" rx="4" fill="#17211D"><title>2026-12-14: 0</title></rect>
   <rect x="506" y="282" width="15" height="15" rx="4" fill="#1E4D38"><title>2026-12-15: 3</title></rect>
+  <rect x="506" y="300" width="15" height="15" rx="4" fill="#17211D"><title>2026-12-16: 0</title></rect>
   <text x="56" y="396" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" font-weight="500" fill="#8E9A96" text-anchor="start">less</text>
   <rect x="96" y="384" width="15" height="15" rx="4" fill="#17211D"/>
   <rect x="114" y="384" width="15" height="15" rx="4" fill="#1E4D38"/>
@@ -242,5 +243,5 @@
   <text x="632" y="378" font-family="ui-serif, Georgia, 'Times New Roman', serif" font-size="30" font-weight="600" fill="#F3EAD7" text-anchor="start">1d</text><text x="632" y="402" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" font-weight="500" fill="#8E9A96" text-anchor="start">streak now</text>
   <text x="760" y="378" font-family="ui-serif, Georgia, 'Times New Roman', serif" font-size="30" font-weight="600" fill="#F3EAD7" text-anchor="start">27d</text><text x="760" y="402" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" font-weight="500" fill="#8E9A96" text-anchor="start">best streak</text>
   <text x="888" y="378" font-family="ui-serif, Georgia, 'Times New Roman', serif" font-size="30" font-weight="600" fill="#F3EAD7" text-anchor="start">87</text><text x="888" y="402" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" font-weight="500" fill="#8E9A96" text-anchor="start">busiest day</text>
-  <text x="1016" y="378" font-family="ui-serif, Georgia, 'Times New Roman', serif" font-size="30" font-weight="600" fill="#F3EAD7" text-anchor="start">41</text><text x="1016" y="402" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" font-weight="500" fill="#8E9A96" text-anchor="start">repos touched</text>
+  <text x="1016" y="378" font-family="ui-serif, Georgia, 'Times New Roman', serif" font-size="30" font-weight="600" fill="#F3EAD7" text-anchor="start">16</text><text x="1016" y="402" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" font-weight="500" fill="#8E9A96" text-anchor="start">repos touched</text>
 </svg>
