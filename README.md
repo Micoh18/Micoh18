@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="./assets/banner.svg" alt="Micoh18: crochet, fungi, and web3. Following the thread is also a way to research." width="100%" />
+<img src="./assets/banner.svg" alt="Micoh18. An ochre spore print on a sheet that is half white and half black. Crochet, fungi, and web3. Following the thread is also a way to research." width="100%" />
 
 </div>
 
@@ -8,7 +8,7 @@
 
 Hi! I’m Micoh. I really like nerdy stuff, fungi, and crocheting. Lately that means building small, careful tools where a proof does the trusting: artists showing their process, foragers keeping a spot private, agents paying without overspending. I’m on a path to learning new skills and connecting with people, so feel free to reach out. 🧶🍄
 
-<img src="./assets/divider.svg" alt="Crochet chain divider" width="100%" />
+<img src="./assets/divider.svg" alt="" width="100%" />
 
 ## living pieces
 
@@ -85,46 +85,25 @@ Food is the first bowl. Water is the second. Continuity is the third. A care han
 
 ## tools near the desk
 
-<div align="center">
-
-![TypeScript](https://img.shields.io/badge/TypeScript-0B1116?style=for-the-badge&logo=typescript&logoColor=60A5FA)
-![Rust](https://img.shields.io/badge/Rust-0B1116?style=for-the-badge&logo=rust&logoColor=F4B860)
-![Kotlin](https://img.shields.io/badge/Kotlin-0B1116?style=for-the-badge&logo=kotlin&logoColor=C084FC)
-![Solidity](https://img.shields.io/badge/Solidity-0B1116?style=for-the-badge&logo=solidity&logoColor=F3EAD7)
-![React](https://img.shields.io/badge/React-0B1116?style=for-the-badge&logo=react&logoColor=60A5FA)
-![Next.js](https://img.shields.io/badge/Next.js-0B1116?style=for-the-badge&logo=nextdotjs&logoColor=FFFFFF)
-![Tauri](https://img.shields.io/badge/Tauri-0B1116?style=for-the-badge&logo=tauri&logoColor=F4B860)
-![Supabase](https://img.shields.io/badge/Supabase-0B1116?style=for-the-badge&logo=supabase&logoColor=7DD3A8)
-![Vercel](https://img.shields.io/badge/Vercel-0B1116?style=for-the-badge&logo=vercel&logoColor=FFFFFF)
-![Stellar](https://img.shields.io/badge/Stellar-0B1116?style=for-the-badge&logo=stellar&logoColor=F3EAD7)
-![Solana](https://img.shields.io/badge/Solana-0B1116?style=for-the-badge&logo=solana&logoColor=7DD3A8)
-
-</div>
+TypeScript · Rust · Kotlin · Solidity · React · Next.js · Tauri · Supabase · Vercel · Stellar · Solana
 
 ## live activity
 
 <div align="center">
 
-<img src="./assets/activity.svg" alt="Live activity: contributions and commits over the last twelve months, a 26-week heatmap, and the repositories with the most commits" width="100%" />
+<img src="./assets/activity.svg" alt="Live activity: contributions and commits over the last twelve months, a 26-week radial chart with one ray per day, and the repositories with the most commits" width="100%" />
 
 </div>
 
 ## where to find me
 
-<div align="center">
-
-[![GitHub](https://img.shields.io/badge/GitHub-0B1116?style=for-the-badge&logo=github&logoColor=white)](https://github.com/Micoh18)
-[![X](https://img.shields.io/badge/X-0B1116?style=for-the-badge&logo=x&logoColor=white)](https://x.com/Micoh18cr)
-[![DoraHacks](https://img.shields.io/badge/DoraHacks-0B1116?style=for-the-badge&logo=data%3Aimage%2Fsvg%2Bxml%3Bbase64%2CPHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCI%2BPGNpcmNsZSBjeD0iMTIiIGN5PSIxMiIgcj0iMTAiIGZpbGw9IiNGNEI4NjAiLz48cGF0aCBkPSJNOCA2aDVhNiA2IDAgMCAxIDAgMTJIOFY2Wm0zIDN2NmgyYTMgMyAwIDAgMCAwLTZoLTJaIiBmaWxsPSIjMEIxMTE2Ii8%2BPC9zdmc%2B)](https://dorahacks.io/hacker/U_d277223cf884e9)
-[![Instagram](https://img.shields.io/badge/Instagram-0B1116?style=for-the-badge&logo=instagram&logoColor=E879F9)](https://instagram.com/micocrochet18)
-
-</div>
+[GitHub](https://github.com/Micoh18) · [X](https://x.com/Micoh18cr) · [DoraHacks](https://dorahacks.io/hacker/U_d277223cf884e9) · [Instagram](https://instagram.com/micocrochet18)
 
 ---
 
 <div align="center">
 
-<img src="./assets/mark.svg" alt="Three mushrooms growing from a ball of yarn, next to a crochet hook" width="132" />
+<img src="./assets/mark.svg" alt="A small ochre spore print" width="96" />
 
 <sub>Made with calm.</sub>
 

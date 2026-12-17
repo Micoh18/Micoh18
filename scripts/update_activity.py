@@ -4,14 +4,16 @@
 Uses public GitHub GraphQL data and writes assets/activity.svg. The README then
 shows a stable local asset while GitHub Actions keeps it fresh.
 
-The layout mirrors the "activity" frame of the README graphics Figma file:
-three headline figures and a 26-week heatmap on the left, the repositories
-with the most commits on the right.
+The layout mirrors the "activity" frame of the README graphics Figma file: a
+sheet that is half white and half black, like the paper used to take a spore
+print. The print in the middle has one ray per day; a table of figures sits on
+the white half and the repositories with the most commits on the black half.
 """
 
 from __future__ import annotations
 
 import json
+import math
 import os
 import urllib.request
 from datetime import date, datetime
@@ -23,21 +25,21 @@ ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "assets" / "activity.svg"
 
 # Palette shared with the banner, divider and project covers.
-INK = "#0B1116"
-CREAM = "#F3EAD7"
-MUTED = "#8E9A96"
-GREEN = "#7DD3A8"
-AMBER = "#F4B860"
-VIOLET = "#C084FC"
-TRACK = "#17211D"
-# Sequential ramp for the heatmap: one hue, darker = fewer, lighter = more.
-HEAT = [TRACK, "#1E4D38", "#2C7A56", "#4FB083", "#A6EBC9"]
+WHITE = "#F3F0E8"   # light half of the sheet
+BLACK = "#131211"   # dark half of the sheet
+INK = "#1D1A17"     # text on the light half
+GREY = "#6B655C"    # secondary text on the light half
+CREAM = "#DDD6C6"   # text on the dark half
+OCHRE = "#C0772B"   # the only data colour; it reads on both halves
 
-SERIF = "ui-serif, Georgia, 'Times New Roman', serif"
-MONO = "ui-monospace, SFMono-Regular, Menlo, Consolas, monospace"
+# An SVG shown through <img> cannot load web fonts, so these stand in for the
+# Cormorant Garamond / Courier Prime used in the Figma file.
+SERIF = "Georgia, 'Times New Roman', serif"
+MONO = "'Courier New', Courier, monospace"
 
 WIDTH, HEIGHT = 1200, 432
-WEEKS_SHOWN = 26
+SEAM = WIDTH // 2
+DAYS_SHOWN = 182
 
 QUERY = """
 query($login:String!){
@@ -53,7 +55,6 @@ query($login:String!){
         contributions { totalCount }
       }
     }
-    repositoriesContributedTo(first:1, contributionTypes:[COMMIT, PULL_REQUEST, REPOSITORY, ISSUE], includeUserRepositories:true){ totalCount }
     repositories(first:8, privacy:PUBLIC, orderBy:{field:PUSHED_AT,direction:DESC}){
       nodes { name pushedAt isFork }
     }
@@ -87,63 +88,58 @@ def short_date(value: str) -> str:
         return value[:10]
 
 
-def text(x: float, y: float, content: str, *, family: str = MONO, size: int = 13, weight: int = 500,
-         fill: str = MUTED, anchor: str = "start", spacing: float = 0) -> str:
-    extra = f' letter-spacing="{spacing}"' if spacing else ""
-    return (f'<text x="{x}" y="{y}" font-family="{family}" font-size="{size}" font-weight="{weight}" '
+def text(x: float, y: float, content: str, *, family: str = MONO, size: float = 15, weight: int = 400,
+         fill: str = INK, anchor: str = "start", italic: bool = False) -> str:
+    extra = ' font-style="italic"' if italic else ""
+    return (f'<text x="{x:.1f}" y="{y:.1f}" font-family="{family}" font-size="{size}" font-weight="{weight}" '
             f'fill="{fill}" text-anchor="{anchor}"{extra}>{escape(content)}</text>')
 
 
-def eyebrow(x: float, y: float, content: str, fill: str = GREEN, anchor: str = "start") -> str:
-    return text(x, y, content.upper(), size=13, weight=600, fill=fill, anchor=anchor, spacing=2.4)
+def heading(x: float, y: float, content: str, fill: str) -> str:
+    return text(x, y, content, family=SERIF, size=38, weight=700, fill=fill, italic=True)
 
 
-def heat_thresholds(counts: list[int]) -> list[int]:
-    """Quartile cut points over active days, so one huge day does not flatten the rest."""
+def ray_cap(counts: list[int]) -> int:
+    """Length scale for the rays: the 95th percentile of active days, so one huge day does not flatten the rest."""
     active = sorted(c for c in counts if c > 0)
     if not active:
-        return [1, 2, 3]
-    pick = lambda q: active[min(len(active) - 1, int(len(active) * q))]
-    return [pick(0.25), pick(0.5), pick(0.75)]
+        return 1
+    return max(4, active[min(len(active) - 1, int(len(active) * 0.95))])
 
 
-def heat_level(count: int, cuts: list[int]) -> int:
-    if count <= 0:
-        return 0
-    return 1 + sum(1 for cut in cuts if count > cut)
-
-
-def render_heatmap(weeks: list[list[dict]], x0: int, y0: int) -> str:
-    cell, pitch = 15, 18
-    shown = weeks[-WEEKS_SHOWN:]
-    counts = [int(d["contributionCount"] or 0) for week in shown for d in week]
-    cuts = heat_thresholds(counts)
+def render_print(days: list[dict], cx: float, cy: float, cap: int) -> str:
+    """One ray per day, oldest first, clockwise from the top. Empty days leave a dot on the inner ring."""
+    inner, reach, label_r = 34, 112, 182
+    n = max(len(days), 1)
     parts = []
-    # One label per month, at the first week that starts in it. A label is dropped
-    # when the next one would land less than three columns away.
-    starts: list[tuple[int, str]] = []
-    for col, week in enumerate(shown):
-        first = week[0]["date"]
-        if not starts or first[5:7] != starts[-1][1][5:7]:
-            starts.append((col, first))
-    for i, (col, first) in enumerate(starts):
-        next_col = starts[i + 1][0] if i + 1 < len(starts) else len(shown) + 1
-        if next_col - col >= 3:
-            parts.append(text(x0 + col * pitch, y0 - 10, datetime.fromisoformat(first).strftime("%b").lower(), size=12))
-    for col, week in enumerate(shown):
-        for day in week:
-            count = int(day["contributionCount"] or 0)
-            row = int(day["weekday"])
-            parts.append(
-                f'<rect x="{x0 + col * pitch}" y="{y0 + row * pitch}" width="{cell}" height="{cell}" rx="4" '
-                f'fill="{HEAT[heat_level(count, cuts)]}"><title>{escape(day["date"])}: {count}</title></rect>'
-            )
-    # Legend sits under the grid.
-    ly = y0 + 7 * pitch + 12
-    parts.append(text(x0, ly + 12, "less", size=12))
-    for i, color in enumerate(HEAT):
-        parts.append(f'<rect x="{x0 + 40 + i * pitch}" y="{ly}" width="{cell}" height="{cell}" rx="4" fill="{color}"/>')
-    parts.append(text(x0 + 40 + len(HEAT) * pitch + 6, ly + 12, "more", size=12))
+    for i, day in enumerate(days):
+        count = int(day["contributionCount"] or 0)
+        angle = -math.pi / 2 + i * 2 * math.pi / n
+        co, si = math.cos(angle), math.sin(angle)
+        tip = f'<title>{escape(day["date"])}: {count}</title>'
+        if count <= 0:
+            parts.append(f'<circle cx="{cx + inner * co:.1f}" cy="{cy + inner * si:.1f}" r="1" fill="{OCHRE}" fill-opacity="0.6">{tip}</circle>')
+            continue
+        outer = inner + 6 + reach * min(count, cap) / cap
+        parts.append(
+            f'<path d="M{cx + inner * co:.1f} {cy + inner * si:.1f}L{cx + outer * co:.1f} {cy + outer * si:.1f}" '
+            f'stroke="{OCHRE}" stroke-width="2.6" stroke-linecap="round">{tip}</path>'
+        )
+        if count > cap:
+            parts.append(f'<circle cx="{cx + (outer + 7) * co:.1f}" cy="{cy + (outer + 7) * si:.1f}" r="2.4" fill="{OCHRE}"/>')
+        # A tick and a label where each month begins. Labels take the ink of the half they land on.
+    for i, day in enumerate(days):
+        if day["date"][8:10] != "01":
+            continue
+        angle = -math.pi / 2 + i * 2 * math.pi / n
+        co, si = math.cos(angle), math.sin(angle)
+        x, y = cx + label_r * co, cy + label_r * si
+        fill = INK if x < SEAM else CREAM
+        anchor = "middle"
+        if abs(x - SEAM) < 18:  # keep a label from straddling the seam
+            anchor, x = ("end", SEAM - 6) if x < SEAM else ("start", SEAM + 6)
+        parts.append(f'<path d="M{cx + 160 * co:.1f} {cy + 160 * si:.1f}L{cx + 168 * co:.1f} {cy + 168 * si:.1f}" stroke="{fill}"/>')
+        parts.append(text(x, y + 4, datetime.fromisoformat(day["date"]).strftime("%b").lower(), size=12.5, fill=fill, anchor=anchor))
     return "\n  ".join(parts)
 
 
@@ -165,27 +161,26 @@ def streak_stats(days: list[dict]) -> tuple[int, int, int]:
 
 def render_bars(top_repos: list[dict], x: int, y: int, width: int) -> str:
     if not top_repos:
-        return text(x, y + 20, "Not enough public data yet.", size=15)
+        return text(x, y + 20, "Not enough public data yet.", fill=CREAM)
     max_count = max(item["count"] for item in top_repos) or 1
     parts = []
     for i, item in enumerate(top_repos[:5]):
-        yy = y + i * 46
-        bar = max(10, round(width * item["count"] / max_count))
-        parts.append(text(x, yy, item["name"][:30], size=15, weight=600, fill=CREAM))
-        parts.append(text(x + width, yy, str(item["count"]), size=15, weight=600, fill=AMBER, anchor="end"))
-        parts.append(f'<rect x="{x}" y="{yy + 11}" width="{width}" height="8" rx="4" fill="{TRACK}"/>')
-        parts.append(f'<rect x="{x}" y="{yy + 11}" width="{bar}" height="8" rx="4" fill="{GREEN}"/>')
+        yy = y + i * 50
+        bar = max(6, round(width * item["count"] / max_count))
+        parts.append(text(x, yy + 12, item["name"][:26], weight=700, fill=CREAM))
+        parts.append(text(x + width, yy + 12, str(item["count"]), weight=700, fill=CREAM, anchor="end"))
+        parts.append(f'<rect x="{x}" y="{yy + 24}" width="{bar}" height="4" fill="{OCHRE}"/>')
     return "\n  ".join(parts)
 
 
 def render_svg(user: dict) -> str:
     cc = user["contributionsCollection"]
-    weeks = [week["contributionDays"] for week in cc["contributionCalendar"]["weeks"]]
-    days = [day for week in weeks for day in week]
+    days = [day for week in cc["contributionCalendar"]["weeks"] for day in week["contributionDays"]]
     recent_30 = sum(int(d["contributionCount"] or 0) for d in days[-30:])
     recent_7 = sum(int(d["contributionCount"] or 0) for d in days[-7:])
     current_streak, best_streak, busiest = streak_stats(days)
-    contributed = int((user.get("repositoriesContributedTo") or {}).get("totalCount") or 0)
+    shown = days[-DAYS_SHOWN:]
+    cap = ray_cap([int(d["contributionCount"] or 0) for d in shown])
 
     # The profile repository only receives the bot's refresh commits, so it is left out.
     own = USERNAME.lower()
@@ -198,62 +193,49 @@ def render_svg(user: dict) -> str:
 
     pushed = [r for r in user["repositories"]["nodes"] if not r.get("isFork") and r["name"].lower() != own]
     if pushed:
-        latest = f'latest · {pushed[0]["name"][:16]} · {short_date(pushed[0]["pushedAt"])}'
+        latest = f'latest: {pushed[0]["name"][:16]}, {short_date(pushed[0]["pushedAt"])}'
     else:
-        latest = f'updated · {date.today().strftime("%-d %b")}'
+        latest = f'updated {date.today().strftime("%-d %b")}'
 
-    left, right, right_w = 56, 632, 512
-    figures = [
-        (left, f'{cc["contributionCalendar"]["totalContributions"]:,}', "contributions · 12 mo"),
-        (left + 184, f'{cc["totalCommitContributions"]:,}', "commits · 12 mo"),
-        (left + 368, f"{recent_30:,}", "last 30 days"),
+    left, left_end, right, right_end = 48, 384, 816, 1152
+    rows = [
+        ("contributions, 12 mo", f'{cc["contributionCalendar"]["totalContributions"]:,}'),
+        ("commits, 12 mo", f'{cc["totalCommitContributions"]:,}'),
+        ("last 30 days", f"{recent_30:,}"),
+        ("last 7 days", f"{recent_7:,}"),
+        ("streak, now / best", f"{current_streak}d / {best_streak}d"),
+        ("busiest day", str(busiest)),
     ]
-    figure_svg = "\n  ".join(
-        text(x, 134, value, family=SERIF, size=54, weight=600, fill=CREAM) + text(x, 162, label)
-        for x, value, label in figures
+    table = "\n  ".join(
+        text(left, 124 + i * 27, key, fill=GREY) + text(left_end, 124 + i * 27, value, weight=700, anchor="end")
+        for i, (key, value) in enumerate(rows)
     )
-    minis = [
-        (right, f"{current_streak}d", "streak now"),
-        (right + 128, f"{best_streak}d", "best streak"),
-        (right + 256, str(busiest), "busiest day"),
-        (right + 384, str(contributed), "repos touched"),
+    legend = [
+        f"Print: one ray per day, last {DAYS_SHOWN // 7} weeks,",
+        "clockwise from the top. Longer = more;",
+        f"a dot marks a day past {cap}.",
     ]
-    mini_svg = "\n  ".join(
-        text(x, 378, value, family=SERIF, size=30, weight=600, fill=CREAM) + text(x, 402, label, size=12)
-        for x, value, label in minis
-    )
+    legend_svg = "\n  ".join(text(left, 352 + i * 18, line, size=12.5, fill=GREY) for i, line in enumerate(legend))
 
     return f'''<svg width="{WIDTH}" height="{HEIGHT}" viewBox="0 0 {WIDTH} {HEIGHT}" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title desc">
   <title id="title">Live activity for {escape(USERNAME)}</title>
-  <desc id="desc">Contributions and commits over the last twelve months, a 26-week contribution heatmap, and the public repositories with the most commits.</desc>
-  <defs>
-    <linearGradient id="edge" x1="0" y1="0" x2="{WIDTH}" y2="{HEIGHT}" gradientUnits="userSpaceOnUse">
-      <stop stop-color="{GREEN}"/><stop offset="0.5" stop-color="{AMBER}"/><stop offset="1" stop-color="{VIOLET}"/>
-    </linearGradient>
-    <radialGradient id="glow" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(1080 60) scale(520)">
-      <stop stop-color="{VIOLET}" stop-opacity="0.14"/><stop offset="1" stop-color="{INK}" stop-opacity="0"/>
-    </radialGradient>
-  </defs>
+  <desc id="desc">A table of contribution figures for the last twelve months, a radial chart with one ray per day for the last {DAYS_SHOWN // 7} weeks, and the public repositories with the most commits.</desc>
 
-  <rect width="{WIDTH}" height="{HEIGHT}" rx="28" fill="{INK}"/>
-  <rect width="{WIDTH}" height="{HEIGHT}" rx="28" fill="url(#glow)"/>
-  <rect x="0.75" y="0.75" width="{WIDTH - 1.5}" height="{HEIGHT - 1.5}" rx="27.25" stroke="url(#edge)" stroke-opacity="0.4" stroke-width="1.5"/>
+  <rect width="{SEAM}" height="{HEIGHT}" fill="{WHITE}"/>
+  <rect x="{SEAM}" width="{WIDTH - SEAM}" height="{HEIGHT}" fill="{BLACK}"/>
+  <path d="M{left} 96H{left_end}" stroke="{INK}" stroke-width="0.75"/>
+  <path d="M{right} 96H{right_end}" stroke="{CREAM}" stroke-opacity="0.5" stroke-width="0.75"/>
 
-  {eyebrow(left, 62, "live activity")}
-  {figure_svg}
+  {heading(left - 2, 74, "Activity", INK)}
+  {table}
+  {legend_svg}
 
-  {eyebrow(left, 214, f"last {WEEKS_SHOWN} weeks", fill=MUTED)}
-  {text(left + 468, 214, f"7 days · {recent_7}", fill=AMBER, weight=600, anchor="end")}
-  {render_heatmap(weeks, left, 246)}
+  {render_print(shown, SEAM, HEIGHT / 2, cap)}
 
-  <path d="M594 48V384" stroke="{CREAM}" stroke-opacity="0.1"/>
-
-  {eyebrow(right, 62, "most commits · 12 mo")}
-  {text(right + right_w, 62, latest, anchor="end")}
-  {render_bars(top_repos, right, 108, right_w)}
-
-  <path d="M{right} 334H{right + right_w}" stroke="{CREAM}" stroke-opacity="0.1"/>
-  {mini_svg}
+  {heading(right - 2, 74, "Most commits", CREAM)}
+  {render_bars(top_repos, right, 116, right_end - right)}
+  {text(right, 396, "last 12 months", size=12.5, fill=CREAM)}
+  {text(right_end, 396, latest, size=12.5, fill=CREAM, anchor="end")}
 </svg>
 '''
 
